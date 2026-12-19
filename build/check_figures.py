@@ -19,11 +19,7 @@ Q, _ = json.JSONDecoder().raw_decode(page[page.index("Q = {") + 4:])
 C = Q["ctry"]
 
 # Differences that are understood. Each needs a reason; remove the entry when the difference is gone.
-KNOWN = {
-    "SDG values": "The portal still counts the rows of the two download files, which include Lebanon 2011, "
-                  "Somalia 2016 and a second population per indicator in Lebanon. The SDG site counts what "
-                  "its pages show. Goes away when the portal reads data/sdg_values.json.",
-}
+KNOWN = {}
 
 rows = []   # (figure, portal, source, where the source figure comes from)
 

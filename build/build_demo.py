@@ -97,6 +97,23 @@ data["exc"] = exc
 
 # ---- datasets behind calculated values, and outreach lists ----
 SDG = path("sdg") + "/data/"
+# The SDG values shown are the ones in data/sdg_values.json, the list the SDG site shows. The two download files
+# carry more rows (Lebanon 2011, Somalia, repeated populations); only the rows on that list are kept here.
+_n = lambda v: (v or "").strip().replace("%", "")
+SDGV = json.load(open(SDG + "sdg_values.json", encoding="utf-8"))["values"]
+SDGV_CALC = {(v["country"], v["sdg"], _n(v["value"])) for v in SDGV if v["how"] == "calculated"}
+SDGV_REP = {(v["country"], v["sdg"], _n(v["value"])) for v in SDGV if v["how"] != "calculated"}
+def sdg_rep_rows():
+    seen, out = set(), []
+    for x in csv.DictReader(open(SDG + "gain_sdg_values_promoted.csv", encoding="utf-8-sig")):
+        k = (x["country"], x["sdg"], _n(x["value"]))
+        if k in SDGV_REP and k not in seen: seen.add(k); out.append(x)
+    for v in SDGV:                                       # on the list but not in the download file yet
+        k = (v["country"], v["sdg"], _n(v["value"]))
+        if k in SDGV_REP and k not in seen:
+            seen.add(k); out.append({"country": v["country"], "sdg": v["sdg"], "value": v["value"], "population": v["population"],
+                                     "source": v["source"], "page": "", "method": "extracted"})
+    return out
 ds = {}
 for x in csv.DictReader(open(SDG + "gain_sdg_values_calculated.csv", encoding="utf-8-sig")):
     src = x["source"].replace(" (shcamps refugee flag)", "")
@@ -191,6 +208,8 @@ def pct(s):
     return int(s.split("%")[0]) if s[:1].isdigit() else None
 sdg = {}
 for x in csv.DictReader(open(SDG + "gain_sdg_values_calculated.csv", encoding="utf-8-sig")):
+    if (x["country"], x["sdg"], _n(x["refugee_value"])) not in SDGV_CALC: continue
+    if (x["country"], x["sdg"]) not in E: continue        # Zambia 16.9.1 and 4.1.2: added below from the recalculation
     src = x["source"].replace(" (shcamps refugee flag)", "")
     fam, gv, g1, g2 = SRC[src]
     what, vars_, rule, w = E[(x["country"], x["sdg"])]
@@ -278,7 +297,7 @@ for code in ("16.9.1", "4.1.2"):
         fam, gv, g1, g2 = SRC["UNHCR ZAM FDS"]
         d["rows"].append({"country": "Zambia", "src": "UNHCR ZAM FDS", "fam": fam, "year": "2025", "gv": m["gv"], "g1": g1, "g2": g2, "r": r1(m["rc"][0]), "h": r1(m["rc"][1]), "what": m["what"], "vars": m["vars"],
             "rule": m["num"], "den": m["den"], "lvl": m["lvl"], "file": m["file"], "w": m["w"], "gc": m["g"], "old": False,
-            "v": {"st": "new", "rc": m["rc"], "pub": [None, None], "n": m["n"], "note": "Not in the published values file. Calculated with the same script and definition as South Sudan and Pakistan.", "script": "fds", "third": m.get("third") or {}}})
+            "v": {"st": "new", "rc": m["rc"], "pub": [None, None], "n": m["n"], "note": "Added to the values file in December 2026. Calculated with the same script and definition as South Sudan and Pakistan.", "script": "fds", "third": m.get("third") or {}}})
 for d in data["sdg"]: d["offt"] = OFFT[d["c"]]
 data["script"] = {"fds": open(os.path.join(HERE, "fds_verify.py"), encoding="utf-8").read()}
 # identification questions against the group variable, counted in the South Sudan roster (unweighted household members who were asked)
@@ -449,7 +468,7 @@ _rf = os.path.join(HERE, "reports.json"); RPT = json.load(open(_rf)) if os.path.
 _nat = {}                                               # national values to read the displaced value against (whole country stands in for the host)
 for n in json.load(open(SDG + "sdg_national.json", encoding="utf-8"))["values"]:
     _nat["|".join([n["country"], n["sdg"], n["value"]])] = [n["national"], n["year"], n["label"], n["source"], n["url"], n["note"], n.get("same_source", False), n.get("displaced_year", ""), n.get("series", ""), n.get("producer", ""), n.get("match"), n.get("nature", ""), n.get("direct")]
-for x in csv.DictReader(open(SDG + "gain_sdg_values_promoted.csv", encoding="utf-8-sig")):
+for x in sdg_rep_rows():
     iso = name2iso.get(x["country"])
     if not iso: miss.add(x["country"]); continue
     _rk = RPT["rows"].get("|".join([x["country"], x["sdg"], x["value"], x["source"], x["page"]]), {}); _rs = RPT["sources"].get(x["source"], {})
