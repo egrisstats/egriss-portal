@@ -956,9 +956,9 @@ function initGlobe(){
   }catch(e){ world=null; $('gmsg').textContent='The globe could not start here ('+e.message+'). The country lists on the left still work.' }
 }
 const PAGES={
- story:[['The story, 413 examples','https://mitrovif.github.io/GAIN-story/',1],['Example and country cards','https://mitrovif.github.io/GAIN-story/',1],['Card layers: data, SDG values, identification','example',0]],
- sdg:[['SDG map and globe','https://mitrovif.github.io/gain_sdg_workstream/globe.html',1],['Country indicator cards','https://mitrovif.github.io/gain_sdg_workstream/sdg-map.html',1],['Calculation per survey, with question wording','sdg',0],['Data and requests','data',0]],
- idq:[['Causing events map','https://mitrovif.github.io/idq-map/map.html',1],['Crosswalk','https://mitrovif.github.io/idq-map/crosswalk.html',1],['Question form and builder','https://mitrovif.github.io/idq-map/questions.html',1],['Questionnaires against the model','model',0],['Question bank','bank',0]]};
+ story:[['The story, 413 examples','https://egrisstats.github.io/GAIN-story/',1],['Example and country cards','https://egrisstats.github.io/GAIN-story/',1],['Card layers: data, SDG values, identification','example',0]],
+ sdg:[['SDG map and globe','https://egrisstats.github.io/gain_sdg_workstream/globe.html',1],['Country indicator cards','https://egrisstats.github.io/gain_sdg_workstream/sdg-map.html',1],['Calculation per survey, with question wording','sdg',0],['Data and requests','data',0]],
+ idq:[['Causing events map','https://egrisstats.github.io/idq-map/map.html',1],['Crosswalk','https://egrisstats.github.io/idq-map/crosswalk.html',1],['Question form and builder','https://egrisstats.github.io/idq-map/questions.html',1],['Questionnaires against the model','model',0],['Question bank','bank',0]]};
 function pagesBlock(){
   const ks = seg==='all'?['story','sdg','idq']:[seg];
   return `<div class="gsec"><h3>Pages in this ${seg==='all'?'site':'segment'}</h3>${ks.map(k=>`${seg==='all'?`<span class="lnote">${SEG[k].n}</span>`:''}<ul class="pages">${PAGES[k].map(p=>p[2]
@@ -1085,7 +1085,7 @@ function renderFlow(){
   const noSurvey=`<div class="band"><p style="color:var(--soft)">No survey with calculated values in ${esc(c.n)} yet. The flow continues for countries shaded teal in the SDG segment, for example South Sudan or Pakistan.</p></div>`;
   let html='';
   if(fStep===2){
-    html=fHead(2,true,'https://mitrovif.github.io/GAIN-story/#country-'+iso)
+    html=fHead(2,true,'https://egrisstats.github.io/GAIN-story/#country-'+iso)
      +`<div class="fgrid"><div class="stack" style="gap:12px"><div class="snmap">${hasSub?`<div class="chips" id="fmi" style="margin-bottom:10px">${Object.keys(SNN).map(k=>`<button class="chip" type="button" id="fmi-${k.replace(/\./g,'-')}" aria-pressed="${k===fMapInd}" data-k="${k}">${k} · ${esc(SNN[k])}</button>`).join('')}</div>${subSvg(iso,fMapInd,0)}<div class="ramp"><span>0%</span><i></i><span>100%</span><span style="margin-left:10px">dark = not sampled</span></div>`:outlineSvg(iso)}</div>
        <p class="lnote">${hasSub?`<i class="pill new">New layer</i> Refugees by ${Q.sub.meta[iso].unit}, calculated from the ${esc(Q.sub.meta[iso].survey)}. ${Q.sub.map[iso].camps.length?'Dots are camps and settlements.':''} Today the country card shows populations and site locations here.`:'No values below country level for this country yet. The country card shows populations and site locations here today.'}</p>
        ${svs.size?`<div class="band"><h3>Continue with a survey</h3>${[...svs].map(([k,rs])=>`<button class="pickrow" type="button" data-src="${esc(k)}"><span>${esc(rs[0][1].fam)}${rs[0][1].year?' · '+esc(rs[0][1].year):''}<small>${rs.length} SDG ${rs.length===1?'value':'values'} calculated from it</small></span><span>Open →</span></button>`).join('')}</div>`:''}</div>
@@ -1094,7 +1094,7 @@ function renderFlow(){
   } else if(!r0){ html=fHead(fStep,false)+noSurvey+fNav(fStep);
   } else if(fStep===3){
     const exid=SRC_EX[fSrc], ex=c.ex.find(e=>e[0]===exid), hold=HOLD[fSrc], bs=bankSurvey(iso,fSrc);
-    html=fHead(3,true,'https://mitrovif.github.io/GAIN-story/')
+    html=fHead(3,true,'https://egrisstats.github.io/GAIN-story/')
      +`<div class="fgrid"><div class="card"><div class="colhead"><h3>The example card, as in the story today</h3></div>
         <div class="cover">${exid===186?document.querySelector('#v-example .cover img').outerHTML:''}<div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span class="exmeta">${ex?`GAIN ${ex[1]} · EXAMPLE ${ex[0]}`:'NOT YET A GAIN EXAMPLE'} · ${esc(c.n).toUpperCase()}</span><h2>${esc(ex?ex[2]:r0.fam)}</h2><span style="font-size:13px;color:var(--soft)">${esc(ex?ex[3]:'')}</span></div></div>
         <div><h3 style="margin-bottom:8px">How it counted</h3><div class="tiles"><span class="tile">Survey</span></div></div>
@@ -1111,7 +1111,7 @@ function renderFlow(){
       </div></div>`+fNav(3,'Indicator');
   } else if(fStep===4){
     const pr=rows.find(([d])=>d.c===fInd), d=pr[0], r=pr[1], sv=hasSub&&Q.sub.val[iso][fInd]?Q.sub.val[iso][fInd]:null, M=hasSub?Q.sub.meta[iso]:null;
-    html=fHead(4,false,'https://mitrovif.github.io/gain_sdg_workstream/sdg-map.html')
+    html=fHead(4,false,'https://egrisstats.github.io/gain_sdg_workstream/sdg-map.html')
      +`<div class="ctl"><h3>Indicators from this survey</h3><div class="chips">${rows.map(([x])=>`<button class="chip" type="button" data-ind="${x.c}" aria-pressed="${x.c===fInd}">${x.c}${x.pri?' ◆':''} · ${esc(x.n)}</button>`).join('')}</div></div>
       <div class="eqcard"><div class="eq"><div class="fracv"><div class="n"><small>Numerator</small>${esc(d.num)}</div><div class="d"><small>Denominator</small>${esc(d.den)}</div></div><span class="eqop">× 100 =</span>
         <div class="eqres"><div><div class="bigv" style="color:var(--teal)">${r.r}%</div><div class="bigl">${esc(r.g1)}</div></div>${r.h!=null?`<div><div class="bigv" style="color:var(--soft)">${r.h}%</div><div class="bigl">${esc(r.g2||'Host')}</div></div>`:''}</div></div>
@@ -1126,7 +1126,7 @@ function renderFlow(){
      +fNav(4,'Questions');
   } else if(fStep===5){
     const bs=bankSurvey(iso,fSrc);
-    html=fHead(5,false,'https://mitrovif.github.io/idq-map/questions.html')
+    html=fHead(5,false,'https://egrisstats.github.io/idq-map/questions.html')
      +(bs==null?`<div class="band"><p style="color:var(--soft)">This survey's questionnaire is not in the question bank yet. Groups come from ${r0.gv?vchip(r0.country,r0.gv):'the survey\'s sample'}.</p></div>`
       :`<div class="band"><div class="lhead"><h2>${esc(Q.surveys[bs][1])} against the EGRISS module</h2><span class="lnote">${Q.model.filter(m=>bankFor(bs,m.code).length).length} of 13 items asked</span></div>
           <div class="mstrip">${Q.model.map(m=>{const rs=bankFor(bs,m.code), best=rs.length?rs.map(x=>x[3]).sort((a,b)=>(RANK[a]??9)-(RANK[b]??9))[0]:null; return `<div class="mi ${m.core?'core':''}" style="${rs.length?'':'opacity:.5'}"><span class="k">${esc(m.code)} · ${esc(m.title)}</span>${rs.length?`<span>${esc(rs[0][5])}</span><div class="qtags"><i class="pill a-${best}">${esc(best)}</i><span class="qmeta">${esc(rs[0][1])}</span></div>`:'<small>Not asked in this questionnaire</small>'}</div>`}).join('')}</div>

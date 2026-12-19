@@ -50,32 +50,32 @@
  },
  "mock": {
   "KEN": [
-   "https://mitrovif.github.io/gain_sdg_workstream/vnr/kenya/",
+   "https://egrisstats.github.io/gain_sdg_workstream/vnr/kenya/",
    "Inserts laid out like Kenya's 2024 review"
   ],
   "UGA": [
-   "https://mitrovif.github.io/gain_sdg_workstream/vnr/uganda/",
+   "https://egrisstats.github.io/gain_sdg_workstream/vnr/uganda/",
    "Inserts laid out like Uganda's 2024 review"
   ],
   "ZMB": [
-   "https://mitrovif.github.io/gain_sdg_workstream/vnr/zambia/",
+   "https://egrisstats.github.io/gain_sdg_workstream/vnr/zambia/",
    "Inserts laid out like Zambia's 2023 review"
   ],
   "HND": [
-   "https://mitrovif.github.io/gain_sdg_workstream/vnr/honduras/",
+   "https://egrisstats.github.io/gain_sdg_workstream/vnr/honduras/",
    "Inserts laid out like Honduras's 2024 review, in Spanish"
   ],
   "COL": [
-   "https://mitrovif.github.io/gain_sdg_workstream/vnr/colombia/",
+   "https://egrisstats.github.io/gain_sdg_workstream/vnr/colombia/",
    "Inserts laid out like Colombia's 2024 review, in Spanish"
   ],
   "PSE": [
-   "https://mitrovif.github.io/gain_sdg_workstream/vnr/palestine/",
+   "https://egrisstats.github.io/gain_sdg_workstream/vnr/palestine/",
    "Inputs by the UN's recommended review outline"
   ]
  },
  "generic": [
-  "https://mitrovif.github.io/gain_sdg_workstream/vnr/chapter/",
+  "https://egrisstats.github.io/gain_sdg_workstream/vnr/chapter/",
   "Stand-alone chapter"
  ]
 }
