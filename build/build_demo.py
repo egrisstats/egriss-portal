@@ -362,10 +362,8 @@ for x in rows:
             if any(w in t for w in ws): s.add(k)
 data["cause"] = {str(k): sorted(v) for k, v in cause.items()}
 
-# globe geometry, taken from the SDG globe page
-gh = open(path("sdg") + "/globe.html", encoding="utf-8").read()
-i = gh.index("WORLDGEO"); i = gh.index("{", i)
-geo, _ = json.JSONDecoder().raw_decode(gh[i:])
+# globe geometry (Natural Earth admin 0), kept here since the SDG site's globe page became a forward to its single page
+geo = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "worldgeo.json"), encoding="utf-8"))
 def iso_of(f):
     a = f["properties"].get("ISO_A3"); return a if a and a != "-99" else (f["properties"].get("ADM0_A3") or "")
 feats = []; name2iso = {}; cent = {}
