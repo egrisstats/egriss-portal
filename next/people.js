@@ -1,0 +1,6 @@
+/* who was interviewed, by place: totals only, taken from "Who was interviewed, and where" in the test report */
+const PEOPLE={
+ N:{n:'Nigeria',p:'Benue',kind:'Internally displaced',idp:1,num:19,say:'19 internally displaced people. They fled their homes but are still in Nigeria.',from:[['NGA','Nigeria',19]],note:'Guma, in Benue State, was named most often.',ck:'AI notes, unchecked'},
+ K:{n:'Kenya',p:'Kakuma',kind:'Refugees',num:18,say:'18 refugees living in Kakuma.',from:[['SSD','South Sudan',5],['COD','DR Congo',4],['UGA','Uganda',2],['BDI','Burundi',2],['SOM','Somalia',1],['RWA','Rwanda',1],['','Not clear',3]],note:'As told by the people themselves. Two who chose Kenya by mistake are counted under DR Congo.',ck:''},
+ R:{n:'Rwanda',p:'Mahama',kind:'Refugees',num:13,say:'13 people living in Mahama refugee camp.',from:[['BDI','Burundi',9],['COD','DR Congo',2],['SDN','Sudan',1],['','Not asked',1]],note:'',ck:'AI draft, unchecked'},
+ F:{n:'Brazil',p:'Foz do Iguaçu',kind:'Refugees and others who crossed a border',num:10,say:'10 people who came to Brazil from abroad.',from:[['VEN','Venezuela',4],['HTI','Haiti',2],['BOL','Bolivia',1],['','Not asked',3]],note:'3 are recognised as refugees, 2 applied and then took residence, 1 is waiting for a decision, and 4 did not apply or were not asked.',ck:'AI draft, unchecked'}};

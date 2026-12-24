@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>SDG indicators for refugees, IDPs and stateless people · EGRISS</title>
+<meta name="description" content="SDG indicators for refugees, IDPs and stateless people, country by country: each value with its comparison, source and method. The SDG layer of the EGRISS portal.">
+<link rel="icon" href="sdg/wheel.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#0a1430;--well:#0f1b3d;--panel:#14234c;--ink:#fff;--soft:#cfe0f4;--dim:#8b98b3;--mute:#8db8e3;--line:rgba(207,224,244,.14);--line2:rgba(207,224,244,.3);--teal:#4cc3c9;--tealhi:#8fe0e4;--sdg:#7aa7e6;--gold:#e0a93b;--red:#f06667;--head:Figtree,system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--night);color:var(--ink);font:15px/1.55 var(--body);overflow-x:clip}
+a{color:var(--tealhi)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--tealhi);outline-offset:2px}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.15}
+h1{font-size:clamp(24px,3vw,32px);font-weight:700}
+h2{font-size:24px;font-weight:700}
+h3{font-size:17px;font-weight:600}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding:22px 0 0}
+.eb{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.lead{color:var(--soft);max-width:62ch;margin-top:6px}
+.lbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.ltabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:1 1 520px}
+.ltab,.dsbtn{display:flex;flex-direction:column;gap:2px;text-align:left;min-height:58px;padding:9px 14px;border:1px solid var(--line2);border-top:3px solid var(--lc);border-radius:3px;background:rgba(10,20,48,.55);text-decoration:none;color:var(--soft)}
+.ltab b,.dsbtn b{font:600 17px var(--head);color:var(--ink)}
+.ltab small,.dsbtn small{font-size:12px;color:var(--dim);line-height:1.3}
+.ltab.on{background:var(--lc)}
+.ltab.on b,.ltab.on small{color:var(--night)}
+.dsbtn{border:1px dashed var(--line2);flex:0 1 180px}
+.sub{position:sticky;top:0;z-index:5;background:rgba(10,20,48,.96);border-bottom:1px solid var(--line);margin-top:14px;backdrop-filter:blur(6px)}
+.sub nav{display:flex;gap:4px;overflow-x:auto;padding:8px 0;scrollbar-width:thin}
+.sub a{flex:none;padding:8px 13px;border-radius:3px;color:var(--soft);text-decoration:none;font-size:14px;border:1px solid transparent;min-height:40px;display:flex;align-items:center}
+.sub a:hover{border-color:var(--line2)}
+.sub a.on{background:var(--sdg);color:var(--night);font-weight:600}
+.crumb{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13.5px;color:var(--soft);padding:16px 0 10px}
+.crumb b{font:600 16px var(--head);color:var(--ink)}
+.crumb .sep{color:var(--dim)}
+main{padding-bottom:60px}
+.view{display:none}.view.on{display:block}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.card{border:1px solid var(--line);border-radius:4px;background:var(--well);padding:16px}
+.hcard{border:1px solid var(--line);border-left:3px solid var(--sdg);border-radius:4px;background:linear-gradient(180deg,#16285a,#0f1b3d);padding:16px 18px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.tile{border:1px solid var(--line);border-radius:3px;padding:10px 12px;background:rgba(10,20,48,.5)}
+.tile b{display:block;font:700 26px/1.1 var(--head)}
+.tile span{font-size:12.5px;color:var(--soft);line-height:1.3;display:block;margin-top:3px}
+.lbl{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line2);border-radius:3px;background:transparent;color:var(--soft);text-decoration:none;font-size:13.5px}
+.btn:hover{border-color:var(--teal);color:#fff}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:var(--night);font-weight:600}
+input[type=search],select{width:100%;min-height:44px;padding:0 12px;font-size:16px;background:#0a1430;border:1px solid var(--line2);border-radius:3px;color:#fff}
+.clist{display:flex;flex-direction:column;gap:4px;margin-top:10px;max-height:420px;overflow:auto;padding-right:4px}
+.crow{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;padding:9px 12px;border:1px solid var(--line);border-radius:3px;background:rgba(10,20,48,.5);min-height:44px}
+.crow:hover,.crow.on{border-color:var(--teal);background:rgba(76,195,201,.12)}
+.crow small{color:var(--dim);font-size:12.5px}
+.vbadge{font:500 10.5px var(--mono);color:var(--gold);border:1px solid var(--gold);border-radius:2px;padding:1px 5px;margin-left:8px}
+#map svg{width:100%;height:auto;display:block}
+#map .land{fill:#16264f;stroke:none}
+#map .relief{pointer-events:none}#map .relief.ov{mix-blend-mode:soft-light;opacity:.8}
+#map .has{cursor:pointer;stroke:#0a1430;stroke-width:.4}
+#map .has:hover{stroke:#fff;stroke-width:1.2}
+.whead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;flex:none}
+.seg button{background:transparent;color:var(--soft);border:0;padding:8px 14px;font:inherit;font-size:13.5px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--sdg);color:#0a1430;font-weight:600}
+#map .bub{stroke-width:1.4;cursor:default}#map .bub.cov{fill:rgba(76,195,201,.55);stroke:#8fe0e4;cursor:pointer}
+#map .bub.gap{fill:rgba(240,102,103,.16);stroke:#f06667}#map .bub:hover{stroke:#fff;stroke-width:2.2}
+#map.gapm .vnr{display:none}#map.gapm .has{fill:#1b3566!important;cursor:default}
+.gapl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.gapl span{border:1px solid rgba(240,102,103,.5);border-radius:3px;padding:3px 8px;font-size:12.5px;color:var(--soft)}.gapl b{color:#fff;font-weight:600}
+.kmap .seg button{padding:5px 10px;font-size:12.5px}
+.obar{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:12.5px;margin:3px 0;color:var(--soft)}.obar i{display:block;height:8px;background:var(--sdg);border-radius:1px}.obar b{color:#fff;font-weight:500;font-variant-numeric:tabular-nums}
+.xhead,.xrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) minmax(0,.8fr);gap:12px;align-items:center}
+.xhead{font:500 11px "IBM Plex Mono",monospace;color:var(--dim);margin:10px 0 2px}
+.xrow{padding:6px 0;border-top:1px solid var(--line)}.xrow small{display:block;color:var(--dim);font-size:12px}.xrow a{color:#fff;text-decoration:none}.xrow .gap b{font-variant-numeric:tabular-nums}
+table.hm{border-collapse:separate;border-spacing:3px;font-size:12.5px}table.hm th{font-weight:500;color:var(--dim);padding:2px}table.hm td{padding:0;text-align:center}table.hm td:first-child{text-align:left;padding-right:10px;white-space:nowrap}table.hm td:first-child a{color:var(--soft);text-decoration:none}
+.hmh{background:none;border:0;color:var(--dim);font:500 10.5px "IBM Plex Mono",monospace;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0}.hmh .gi{width:26px;height:26px}
+.hc{display:block;width:38px;height:26px;line-height:26px;border-radius:2px;font-weight:600;font-variant-numeric:tabular-nums}
+.dlbar{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}.dlbar button{background:transparent;border:1px solid var(--line);color:var(--soft);border-radius:3px;padding:4px 10px;font:500 12px "IBM Plex Sans",sans-serif;cursor:pointer}.dlbar button:hover{border-color:var(--teal);color:#fff}
+table.gt td{vertical-align:top}
+.mchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.mleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--soft);margin-top:10px;align-items:center}
+.mleg i{display:inline-block;width:70px;height:8px;border-radius:1px;vertical-align:middle;margin:0 6px}
+.tip{position:fixed;pointer-events:none;background:#0a1430;border:1px solid var(--line2);border-radius:3px;padding:8px 10px;font-size:13px;z-index:20;display:none;max-width:260px}
+.sec{margin-top:28px}
+.sec>h2{margin-bottom:4px}
+.sec>.lead{margin-bottom:14px}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.way{display:block;text-decoration:none;color:var(--soft);border:1px solid var(--line);border-radius:4px;padding:14px;background:var(--well);min-height:110px}
+.way:hover{border-color:var(--teal)}
+.way b{display:block;color:#fff;font:600 16px var(--head);margin-bottom:4px}
+.vrow{display:grid;grid-template-columns:34px minmax(0,1.1fr) minmax(0,1.3fr);gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.gi{width:34px;height:34px;border-radius:2px;display:block}
+.vrow .nm b{font-weight:600;color:#fff}
+.vrow .nm small{display:block;color:var(--dim);font-size:12.5px}
+.db{position:relative;height:26px}
+.db .tr{position:absolute;left:0;right:0;top:12px;height:2px;background:rgba(207,224,244,.15)}
+.db .ln{position:absolute;top:12px;height:2px;background:rgba(207,224,244,.45)}
+.db .d{position:absolute;top:6px;width:14px;height:14px;border-radius:50%;margin-left:-7px;border:2px solid #0a1430}
+.db .h{position:absolute;top:4px;width:3px;height:18px;margin-left:-1.5px;background:#cfe0f4;border-radius:1px}
+.db .h.nat{background:var(--gold)}
+.db .rg{position:absolute;top:7px;height:12px;background:rgba(207,224,244,.22);border:1px solid rgba(207,224,244,.55);border-radius:2px}.db .rt{position:absolute;top:7px;width:1px;height:12px;background:rgba(207,224,244,.7)}
+.vals{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--soft);margin-top:2px}
+.vals b{color:#fff;font-size:14px}
+.vals .n{color:var(--gold)}
+.how{font:500 10.5px var(--mono);border-radius:2px;padding:1px 6px;border:1px solid var(--line2);color:var(--soft);white-space:nowrap}
+.how.c{border-color:var(--teal);color:var(--tealhi)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--soft);padding:10px 12px;border:1px solid var(--line);border-radius:3px;background:rgba(10,20,48,.5)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{display:inline-block}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.gal button{flex:none;scroll-snap-align:start;width:220px;text-align:left;border:1px solid var(--line);border-radius:3px;background:#0a1430;padding:6px}
+.gal img{width:100%;height:120px;object-fit:cover;object-position:top;display:block;border-radius:2px;background:#fff}
+.gal small{display:block;font-size:12px;color:var(--soft);margin-top:5px;line-height:1.3}
+dialog{max-width:min(1000px,94vw);border:1px solid var(--line2);border-radius:4px;background:#0f1b3d;color:#fff;padding:14px}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog img{max-width:100%;display:block;background:#fff}
+.icards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.icard{text-align:left;border:1px solid var(--line);border-top:3px solid var(--g);border-radius:4px;background:var(--well);padding:12px 14px;min-height:118px;display:flex;flex-direction:column;gap:4px}
+.icard:hover,.icard.on{border-color:var(--g);background:#14234c}
+.icard .lbl{color:var(--dim)}
+.icard b{font:600 16px var(--head)}
+.icard small{color:var(--soft);font-size:12.5px;margin-top:auto}
+.icard.none small{color:var(--red)}
+.cnt{display:flex;gap:2px;margin-top:4px}.cnt i{flex:1;height:5px;background:rgba(207,224,244,.12);border-radius:1px}.cnt i.f{background:var(--g)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:36px;padding:0 12px;border:1px solid var(--line2);border-radius:18px;background:transparent;color:var(--soft);font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chip.on{background:var(--soft);color:var(--night);border-color:var(--soft);font-weight:600}
+.defs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.defs div{border:1px solid var(--line);border-radius:3px;padding:10px 12px;background:rgba(10,20,48,.5)}
+.defs p{color:#fff;margin-top:3px}
+.note{border-left:3px solid var(--gold);padding:8px 12px;background:rgba(224,169,59,.08);color:var(--soft);font-size:13.5px;margin-top:8px}
+details.sv{border:1px solid var(--line);border-radius:4px;background:var(--well);margin-top:8px}
+details.sv summary{list-style:none;cursor:pointer;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;gap:12px;align-items:center}
+details.sv summary::-webkit-details-marker{display:none}
+details.sv summary::after{content:"+";font:600 20px var(--head);color:var(--mute)}
+details.sv[open] summary::after{content:"−"}
+details.sv .in{padding:0 14px 14px}
+.bars2{display:flex;flex-direction:column;gap:4px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:12.5px;color:var(--soft)}
+.bar .t{height:8px;background:rgba(207,224,244,.12);border-radius:1px;overflow:hidden}
+.bar .t i{display:block;height:100%}
+.bar b{color:#fff;text-align:right}
+dl.kv{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 14px;margin:10px 0 0;font-size:13.5px}
+dl.kv dt{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding-top:3px}
+dl.kv dd{margin:0;color:var(--soft)}
+code{font:12.5px var(--mono);background:rgba(207,224,244,.1);padding:1px 5px;border-radius:2px;overflow-wrap:anywhere}
+.ok{color:#7be0a4}
+.cmpbox{border:1px solid var(--line);border-radius:4px;background:var(--well);padding:12px}
+#bmap svg{width:100%;height:auto;max-height:520px;display:block}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line2)}
+td{padding:7px 8px;border-bottom:1px solid var(--line);color:var(--soft)}
+td b{color:#fff}
+td small{color:var(--dim)}
+.small{font-size:12.5px;color:var(--dim)}
+.vcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.vc{border:1px solid var(--line);border-radius:4px;background:var(--well);padding:14px}
+.vc b{font:600 17px var(--head)}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.tag{font:500 11px var(--mono);padding:2px 6px;border-radius:2px;color:#fff}
+.plain{columns:3 200px;color:var(--soft);font-size:13.5px}
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dl a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;text-decoration:none;color:var(--soft);border:1px solid var(--line);border-radius:4px;padding:12px 14px;background:var(--well)}
+.dl a:hover{border-color:var(--teal)}
+.dl a span{grid-row:span 2;font:500 11px var(--mono);border:1px solid var(--line2);border-radius:2px;padding:2px 6px;align-self:start;color:var(--mute)}
+.dl a b{color:#fff;font-weight:600}
+.dl a small{color:var(--dim)}
+.st{font:500 11px var(--mono);border-radius:2px;padding:2px 6px;white-space:nowrap;border:1px solid var(--gold);color:var(--gold)}
+details.chg{margin-top:26px;border:1px dashed var(--gold);border-radius:4px;padding:10px 14px;color:var(--soft);font-size:13.5px}
+details.chg summary{cursor:pointer;color:var(--gold);font-weight:600;min-height:28px}
+details.chg ul{margin:8px 0 0;padding-left:18px}
+
+.kmap svg{width:100%;height:auto;display:block;max-height:560px}
+.kmap .near{fill:#101c40;stroke:none}.kmap .nearline{fill:none;stroke:rgba(207,224,244,.24);stroke-width:.8}
+.kmap .land{fill:#16264f;stroke:none;filter:drop-shadow(0 0 8px rgba(76,195,201,.3))}
+.kmap .landline{fill:none;stroke:rgba(207,224,244,.75);stroke-width:1.1;pointer-events:none}
+.kmap .relief{pointer-events:none}.kmap .relief.ov{mix-blend-mode:soft-light;opacity:.75}
+.kmap text.nl{font:italic 11px var(--body);fill:#8b98b3;paint-order:stroke;stroke:#0a1430;stroke-width:3px;pointer-events:none}
+.kmap path.ar{stroke:rgba(10,20,48,.55);stroke-width:.8}.kmap path.ar.na{fill-opacity:1}.kmap path.ar:hover{stroke:#fff;stroke-width:1.6}
+.kmap .pr{fill:#7df3f7}.kmap .pi{fill:#ffd166}.kmap .po{fill:#c3cbdb}.kmap .pt{stroke:#0a1430;stroke-width:.7;vector-effect:non-scaling-stroke}.kmap path.ar,.kmap .landline,.kmap .nearline{vector-effect:non-scaling-stroke}
+.kmap circle.camp{fill:#0a1430;stroke:#fff;stroke-width:2;pointer-events:none}
+.chart{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+.crow2{display:grid;grid-template-columns:26px minmax(0,8.5em) minmax(0,1fr) 2.2em;gap:8px;align-items:center;font-size:13px;color:var(--soft)}
+.crow2 .gi{width:26px;height:26px;font-size:12px}
+.crow2 .t{height:12px;background:rgba(207,224,244,.08);border-radius:1px;display:flex;overflow:hidden}
+.crow2 .t i{display:block;height:100%}
+.crow2 b{color:#fff;text-align:right}
+.split{display:flex;height:8px;border-radius:1px;overflow:hidden;margin-top:8px;background:rgba(207,224,244,.1)}
+.split i{display:block;height:100%}
+.spark{display:flex;align-items:flex-end;gap:1px;height:30px;margin-top:8px}
+.spark i{flex:1;background:var(--sdg);border-radius:1px 1px 0 0;min-height:2px}
+.sq{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-top:8px}
+.sq i{aspect-ratio:1;border-radius:1px;background:rgba(207,224,244,.1)}
+.tile small{display:block;font-size:11.5px;color:var(--dim);margin-top:5px;line-height:1.3}
+.legend2{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--soft);margin-top:8px}
+.legend2 span{display:inline-flex;align-items:center;gap:5px}.legend2 i{width:10px;height:10px;border-radius:1px;display:inline-block}
+.vnrbox{border:1px solid var(--gold);border-radius:4px;padding:14px 16px;background:rgba(224,169,59,.07)}
+.vnrbox .lbl{color:var(--gold)}
+#map .vnr{fill:none;stroke:#e0a93b;stroke-width:3.2;stroke-linejoin:round;pointer-events:none}
+#map.novnr .vnr{display:none}
+.tog{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--soft);min-height:36px;cursor:pointer}
+.tog input{width:18px;height:18px;accent-color:#e0a93b}
+.vm{font-size:13px;min-width:720px}.vm th{text-align:center;padding:6px 2px}.vm th:first-child{text-align:left}.vm td{padding:3px 2px;text-align:center}.vm td:first-child{text-align:left;padding-right:12px;white-space:nowrap}
+.vm tr.dim td{color:var(--dim)}.vm a{color:#fff;text-decoration:none}.vm a:hover{text-decoration:underline}
+.vm i.cell{display:block;width:22px;height:18px;margin:0 auto;border-radius:2px;background:rgba(207,224,244,.08)}.vm i.cell.o{background:transparent;border:1px solid rgba(224,169,59,.6)}
+footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--dim);font-size:13px}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}.ways{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.ltabs{grid-template-columns:minmax(0,1fr)}.dl,.defs{grid-template-columns:minmax(0,1fr)}details.sv summary{grid-template-columns:minmax(0,1fr) auto}details.sv summary .bars2{grid-column:1/-1;grid-row:2}}
+@media(max-width:600px){.vrow{grid-template-columns:34px minmax(0,1fr)}.vrow .db-col{grid-column:2}table{font-size:13px}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font:500 11px var(--mono);color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<link rel="stylesheet" href="../fonts.css"></head>
+<body>
+<header class="wrap">
+  <div class="eb">EGRISS · Demo for comments</div>
+  <h1 style="margin-top:6px">Statistics on refugees, IDPs and stateless people, country by country</h1>
+  <p class="lead">Choose a layer, then a country. Every layer uses the same globe and the same country maps.</p>
+  <div class="lbar">
+    <div class="ltabs">
+      <a class="ltab" style="--lc:#4cc3c9" href="../portal/index.html#gain"><b>GAIN</b><small>Examples, countries, populations</small></a>
+      <a class="ltab on" style="--lc:#7aa7e6" href="#overview" aria-current="page"><b>SDG</b><small>Indicator values and where each comes from</small></a>
+      <a class="ltab" style="--lc:#e0a93b" href="../portal/index.html#idq"><b>ID Questions</b><small>How refugees and IDPs are identified</small></a>
+    </div>
+    <a class="dsbtn" href="#data"><b>Datasets</b><small>Where to get the data</small></a>
+  </div>
+</header>
+<div class="sub"><div class="wrap"><nav id="subnav" aria-label="SDG sections"></nav></div></div>
+<main class="wrap">
+  <div class="crumb" id="crumb"></div>
+
+  <section class="view" id="v-compare"></section>
+  <section class="view" id="v-overview">
+    <div class="card wmap" data-dl="world-map">
+      <div class="whead"><div><div class="lbl" id="mapLbl">Where the values are</div><p class="small" id="mapSub" style="margin-top:4px"></p></div>
+        <div class="seg" role="group" aria-label="What the map shows"><button class="on" data-mode="values">SDG values</button><button data-mode="gap">Displaced people, with and without values</button></div></div>
+      <div id="map" style="margin-top:10px"></div>
+      <div class="mleg" id="mapLeg"></div>
+      <div id="gapList"></div>
+    </div>
+    <div class="grid2" style="margin-top:14px">
+      <div class="card" data-dl="values-by-goal">
+        <div>
+          <div class="lbl">Values by goal</div>
+          <div class="legend2"><span><i style="background:var(--tealhi)"></i>Calculated from survey data</span><span><i style="background:var(--sdg);opacity:.55"></i>From a published report</span></div>
+          <div class="chart" id="bygoal"></div>
+        </div>
+        <div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px">
+          <div class="lbl">Values by population group</div>
+          <div class="chart" id="bypop"></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="hcard">
+          <div style="display:flex;gap:14px;align-items:center"><img src="sdg/wheel.png" alt="SDG wheel" width="52" height="52" style="flex:none"><div><div class="eb" style="color:var(--sdg)">SDG</div>
+          <h2 style="margin-top:4px">SDG indicators for refugees, IDPs and stateless people</h2></div></div>
+          <p class="lead" style="font-size:14.5px">Each value sits next to the host population or the whole country, with the survey or report it comes from and how it was produced.</p>
+          <div class="tiles" id="tiles"></div>
+        </div>
+        <div class="card">
+          <label class="lbl" for="q1">Choose a country</label>
+          <input type="search" id="q1" placeholder="Type a country name" style="margin-top:8px" autocomplete="off">
+          <div class="clist" id="clist1"></div>
+        </div>
+      </div>
+    </div>
+    <div class="sec">
+      <h2>What the comparison shows</h2>
+      <p class="lead">One example from the countries page. The dot is the displaced group, the white tick the host population in the same survey.</p>
+      <div class="card" id="feat"></div>
+    </div>
+    <div class="sec">
+      <h2>Ways into the data</h2>
+      <p class="lead">Each section answers one question.</p>
+      <div class="ways" id="ways"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-countries">
+    <div class="grid2" style="grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr)">
+      <div class="card" style="position:sticky;top:70px">
+        <label class="lbl" for="q2">Choose a country</label>
+        <input type="search" id="q2" placeholder="Type a country name" style="margin-top:8px" autocomplete="off">
+        <div class="clist" id="clist2" style="max-height:560px"></div>
+      </div>
+      <div id="cdetail"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-indicators">
+    <h2>The 14 priority indicators</h2>
+    <p class="lead" style="margin-bottom:14px">From EGRISS Methodological Paper 3 (October 2024). Select one to see its definition and every value.</p>
+    <div class="icards" id="icards"></div>
+    <div id="idetail" class="sec"></div>
+    <div class="sec"><h3>Every country and priority indicator</h3><p class="small" style="margin:4px 0 10px">The value for the displaced group, coloured from 0 to 100%. Where a country has more than one group, the first is shown; hover for all. Select a column to open the indicator.</p>
+      <div class="card" data-dl="indicator-grid" style="overflow-x:auto"><table class="hm" id="hm"></table></div></div>
+    <div class="sec"><h3>Other indicators with values</h3><p class="small" style="margin:4px 0 10px">Not on the priority list, but reported for at least one country.</p><div class="chips" id="iother"></div></div>
+  </section>
+
+  <section class="view" id="v-calculated">
+    <h2>How values were calculated</h2>
+    <p class="lead">For values calculated from survey data: the question asked, who was counted, the weight, and the check against the published figure. Choose an indicator.</p>
+    <div class="chips" id="kchips" style="margin:14px 0"></div>
+    <div id="kdetail"></div>
+  </section>
+
+  <section class="view" id="v-below">
+    <h2>Values below country level</h2>
+    <p class="lead">By province, state, county or district, where a survey or report allows it. Choose a country.</p>
+    <div class="chips" id="bchips" style="margin:14px 0"></div>
+    <div id="bdetail" data-dl="area-values"></div>
+  </section>
+
+  <section class="view" id="v-vnr">
+    <h2>Voluntary National Reviews 2027</h2>
+    <p class="lead" id="vnrlead"></p>
+    <div class="tiles" id="vnrt" style="max-width:820px;grid-template-columns:repeat(3,minmax(0,1fr))"></div>
+    <div class="sec"><h3>Which priority indicators each presenting country could report</h3>
+      <p class="small" style="margin:4px 0 10px">One row per country presenting in July 2027. A coloured square means this site holds a value for refugees, IDPs or stateless people for that indicator. Countries with values come first.</p>
+      <div class="legend2" style="margin-bottom:8px"><span><i style="background:#26BDE2"></i>Value held, in the goal's colour</span><span><i style="border:1px solid var(--gold)"></i>A source we're pursuing could add values</span><span><i style="background:rgba(207,224,244,.08)"></i>Nothing yet</span></div>
+      <div class="card scroll" data-dl="vnr-2027" style="padding:6px 10px"><table class="vm" id="vnrm"></table></div>
+      <p class="small" id="vnrno" style="margin-top:10px"></p>
+    </div>
+    <div class="sec"><h3>How the figures could appear in a review</h3><p class="small" style="margin:4px 0 10px">Mock-ups by the EGRISS Secretariat with provisional figures, each laid out like that country's own last review. They are not government documents.</p><div class="vcards" id="vnrc"></div></div>
+  </section>
+
+  <section class="view" id="v-data">
+    <h2>Data and downloads</h2>
+    <p class="lead" style="margin-bottom:14px">Every file behind this section. Only percentages and record counts leave the licensed survey files.</p>
+    <div class="dl" id="dl"></div>
+    <div class="sec"><h3>The survey datasets behind the calculated values</h3><p class="small" style="margin:4px 0 10px">This site holds none of them: each is requested from its holder.</p>
+      <div class="card" data-dl="survey-datasets" style="padding:4px 8px"><table class="stack"><thead><tr><th>Country</th><th>Survey</th><th>Year</th><th>Indicators</th><th>Where to get it</th></tr></thead><tbody id="dstb"></tbody></table></div></div>
+  </section>
+
+  <section class="view" id="v-missing">
+    <h2>Where values are missing</h2>
+    <p class="lead" id="gaplead" style="margin-bottom:14px"></p>
+    <div class="card" data-dl="missing" style="padding:4px 8px"><table class="stack gt"><thead><tr><th>Country</th><th>Displaced and stateless people</th><th>National statistics office</th><th>Already producing or planning data here (GAIN)</th></tr></thead><tbody id="gtb"></tbody></table></div>
+    <p class="small" style="margin-top:8px">Population figures: UNHCR Refugee Data Finder, as compiled for this site in October 2026. GAIN examples: the EGRISS GAIN survey, organisations only. ID Questions: questionnaires in the EGRISS question bank for this country.</p>
+  </section>
+
+  <section class="view" id="v-outreach">
+    <h2>Outreach: sources we're pursuing</h2>
+    <p class="lead" style="margin-bottom:14px">Statistics offices and surveys that could add values for refugees, IDPs or stateless people, and what we would ask each for.</p>
+    <div class="chips" id="ochips" style="margin-bottom:10px"></div>
+    <div class="card" data-dl="outreach" style="padding:4px 8px"><table class="stack"><thead><tr><th>Country</th><th>Source</th><th>What we'd ask for</th><th>Status</th></tr></thead><tbody id="otb"></tbody></table></div>
+  </section>
+</main>
+<footer class="wrap">EGRISS · Expert Group on Refugee, IDP and Statelessness Statistics. <a href="../portal/index.html">EGRISS portal</a> · <a href="https://egrisstats.org">egrisstats.org</a></footer>
+<div class="tip" id="tip"></div>
+<dialog id="dlg"><div style="display:flex;justify-content:space-between;gap:10px;align-items:start;margin-bottom:8px"><div id="dlgt" style="font-size:14px;color:var(--soft)"></div><button class="btn" id="dlgx" aria-label="Close">Close</button></div><img id="dlgi" alt=""></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SDGC={1:'#E5243B',2:'#DDA63A',3:'#4C9F38',4:'#C5192D',5:'#FF3A21',6:'#26BDE2',7:'#FCC30B',8:'#A21942',9:'#FD6925',10:'#DD1367',11:'#FD9D24',12:'#BF8B2E',13:'#3F7E44',14:'#0A97D9',15:'#56C02B',16:'#00689D',17:'#19486A'};
+const g=c=>parseInt(c), gc=c=>SDGC[g(c)]||'#7aa7e6';
+const VIEWS=[['overview','Overview'],['countries','Countries'],['compare','Behind or ahead?'],['indicators','Indicators'],['calculated','How values were calculated'],['below','Below country level'],['data','Data and downloads'],['missing','Where values are missing'],['outreach','Outreach'],['vnr','VNR 2027']];
+const LONG={'DR Congo':'Democratic Republic of the Congo','Moldova':'Republic of Moldova'};
+const slug=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+let D,W,curC=null,curI=null,curK=null,curB=null,curO='All';
+const pct=v=>v==null?'–':(Math.round(v*10)/10).toString().replace(/\.0$/,'')+'%';
+
+Promise.all(['site/sdg.json','site/world.json','site/cm.json'].map(f=>fetch(f).then(r=>r.json()))).then(([d,w,cm])=>{D=d;W=w;D.cm=cm;init()});
+
+function init(){
+  D.rows.forEach(r=>{r.C=LONG[r.c]||r.c;r.iso=D.iso[r.c]||D.iso[r.C]});
+  D.byC=d3.group(D.rows,r=>r.C);
+  D.cs=[...D.byC.keys()].sort((a,b)=>D.byC.get(b).length-D.byC.get(a).length||a.localeCompare(b));
+  D.vnrIso=new Set(Object.keys(D.vnr.countries));
+  $('#subnav').innerHTML=VIEWS.map(([k,n])=>`<a href="#${k}" data-v="${k}">${n}</a>`).join('');
+  heat();missing();tiles();countryList('#clist1','#q1');countryList('#clist2','#q2');drawMap();document.querySelectorAll('.wmap [data-mode]').forEach(b=>b.onclick=()=>{mapMode=b.dataset.mode;document.querySelectorAll('.wmap [data-mode]').forEach(x=>x.classList.toggle('on',x===b));drawMap()});feat();ways();icards();kchips();bchips();vnr();dl();outreach();
+  addEventListener('hashchange',route);route();
+  $('#dlgx').onclick=()=>$('#dlg').close();
+}
+function route(){
+  let h=location.hash.slice(1)||'overview', v=h;
+  if(h.startsWith('country-')){v='countries';const c=D.cs.find(c=>slug(c)===h.slice(8));if(c)curC=c}
+  if(h.startsWith('indicator-')){v='indicators';curI=h.slice(10).replace(/-/g,'.')}
+  if(!VIEWS.some(x=>x[0]===v))v='overview';
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  document.querySelectorAll('#subnav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+  const name=VIEWS.find(x=>x[0]===v)[1];
+  $('#crumb').innerHTML=`<a href="../portal/index.html">← EGRISS portal</a><span class="sep">/</span><a href="#overview">SDG</a>${v!=='overview'?`<span class="sep">/</span><b>${E(name)}</b>`:''}${v==='countries'&&curC?`<span class="sep">/</span><b>${E(curC)}</b>`:''}`;
+  if(v==='countries'){curC=curC||D.cs[0];cdetail()}
+  if(v==='indicators')idetail();
+  document.querySelector('#subnav a.on')?.scrollIntoView({block:'nearest',inline:'nearest'});
+  if(window.scrollY>200)window.scrollTo(0,0);
+}
+function tiles(){
+  const pri=new Set(D.rows.filter(r=>r.pri).map(r=>r.i));
+  const nc=D.rows.filter(r=>r.how==='calculated').length,N=D.rows.length,per=D.cs.map(c=>D.byC.get(c).length),mx=Math.max(...per);
+  const T=[[N,'values',`<div class="split"><i style="width:${nc/N*100}%;background:var(--tealhi)"></i><i style="width:${(N-nc)/N*100}%;background:var(--sdg);opacity:.55"></i></div><small>${nc} calculated · ${N-nc} from reports</small>`],
+   [D.byC.size,'countries',`<div class="spark" title="Values per country, most to fewest">${per.map(v=>`<i style="height:${Math.max(7,v/mx*100)}%"></i>`).join('')}</div><small>Lebanon has ${mx}; most have 1 to 6</small>`],
+   [`${pri.size} of 14`,'priority indicators with a value',`<div class="sq">${D.pri.map(i=>`<i title="${i}" style="${pri.has(i)?'background:'+gc(i):''}"></i>`).join('')}</div>`],
+   ['67%','produced by statistics offices or ministries','<div class="split"><i style="width:67%;background:var(--teal)"></i></div><small>the rest by other producers</small>']];
+  $('#tiles').innerHTML=T.map(([a,b,c])=>`<div class="tile"><b>${a}</b><span>${b}</span>${c}</div>`).join('');
+  const byG=d3.rollups(D.rows,v=>[v.filter(r=>r.how==='calculated').length,v.length],r=>g(r.i)).sort((a,b)=>a[0]-b[0]),gm=Math.max(...byG.map(x=>x[1][1]));
+  const GN={1:'No poverty',2:'Zero hunger',3:'Health',4:'Education',5:'Gender equality',6:'Water and sanitation',7:'Energy',8:'Work',10:'Inequalities',11:'Housing',16:'Peace and identity',17:'Partnerships'};
+  $('#bygoal').innerHTML=byG.map(([gg,[c,t]])=>`<div class="crow2" title="Goal ${gg}: ${t} values, ${c} calculated">${GI(gg)}<span>${GN[gg]||'Goal '+gg}</span><span class="t"><i style="width:${c/gm*100}%;background:var(--tealhi)"></i><i style="width:${(t-c)/gm*100}%;background:var(--sdg);opacity:.55"></i></span><b>${t}</b></div>`).join('');
+  const PG=[['Refugees',r=>/refugee|venezuel|rohingya|syrian|palestin/i.test(r.pop)&&!/stateless/i.test(r.pop)],['IDPs',r=>/idp|displaced/i.test(r.pop)],['Stateless people',r=>/stateless/i.test(r.pop)||r.layer==='stateless'&&!/palestin/i.test(r.pop)]];
+  const pc=PG.map(([n,f])=>[n,D.rows.filter(f).length]),pm=Math.max(...pc.map(x=>x[1]));
+  $('#bypop').innerHTML=pc.map(([n,v],j)=>`<div class="crow2" style="grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.2em"><span>${n}</span><span class="t"><i style="width:${v/pm*100}%;background:${['#7df3f7','#ffd166','#c3cbdb'][j]}"></i></span><b>${v}</b></div>`).join('');
+}
+function countryList(el,q){
+  const draw=()=>{const s=$(q).value.trim().toLowerCase();
+    $(el).innerHTML=D.cs.filter(c=>c.toLowerCase().includes(s)).sort((a,b)=>a.localeCompare(b)).map(c=>{const n=D.byC.get(c).length,iso=D.byC.get(c)[0].iso;
+      return `<button class="crow${c===curC&&el==='#clist2'?' on':''}" data-c="${E(c)}"><span>${E(c)}${D.vnrIso.has(iso)?'<span class="vbadge">VNR 2027</span>':''}</span><small>${n} value${n>1?'s':''}</small></button>`}).join('')||'<p class="small" style="padding:8px">No country with SDG values matches. Try another spelling.</p>';};
+  $(q).addEventListener('input',draw);draw();
+  $(el).addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)location.hash='country-'+slug(b.dataset.c)});
+}
+let mapMode='values';
+function drawMap(){
+  const box=$('#map');box.innerHTML='';box.classList.toggle('gapm',mapMode==='gap');
+  const w=960,h=470,svg=d3.select(box).append('svg').attr('viewBox',`0 0 ${w} ${h}`);
+  const pr=d3.geoEqualEarth().fitExtent([[4,4],[w-4,h-4]],{type:'Sphere'}),path=d3.geoPath(pr);
+  const cnt={};D.rows.forEach(r=>cnt[r.iso]=(cnt[r.iso]||0)+1);const isoC={};D.rows.forEach(r=>isoC[r.iso]=r.C);
+  const col=d3.scaleSequentialLog([1,33],d3.interpolateRgb('#2a8f99','#c8f6f7'));
+  svg.append('path').attr('d',path({type:'Sphere'})).attr('fill','#0c1838');
+  svg.append('path').attr('d',path(d3.geoGraticule10())).attr('fill','none').attr('stroke','rgba(207,224,244,.07)');
+  const F=W.features.filter(f=>f.properties.i!=='ATA'),bb=path.bounds({type:'Sphere'});
+  const defs=svg.append('defs'),cp=defs.append('clipPath').attr('id','wland');cp.selectAll('path').data(F).join('path').attr('d',path);
+  defs.append('filter').attr('id','wtint').attr('color-interpolation-filters','sRGB').attr('x',0).attr('y',0).attr('width','100%').attr('height','100%').html('<feComponentTransfer><feFuncR type="table" tableValues=".02 .086 .27"/><feFuncG type="table" tableValues=".035 .149 .38"/><feFuncB type="table" tableValues=".11 .31 .60"/></feComponentTransfer>');
+  const rimg=(cls,f)=>{const im=svg.append('image').attr('class','relief '+cls).attr('href','site/world_relief.jpg').attr('x',bb[0][0]).attr('y',bb[0][1]).attr('width',bb[1][0]-bb[0][0]).attr('height',bb[1][1]-bb[0][1]).attr('preserveAspectRatio','none').attr('clip-path','url(#wland)');if(f)im.attr('filter','url(#wtint)')};
+  const tip=$('#tip'),show=(e,h)=>{tip.style.display='block';tip.style.left=e.clientX+14+'px';tip.style.top=e.clientY+10+'px';tip.innerHTML=h},hide=()=>tip.style.display='none';
+  const fmt=n=>n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,'')+' million':n>=1e3?Math.round(n/1e3).toLocaleString('en')+' thousand':n.toLocaleString('en');
+  const popTip=i=>{const p=D.popd[i];if(!p)return '';const L=[['Refugees and asylum seekers',p[1]],['IDPs',p[2]],['Stateless people',p[3]],['Others in need of international protection',p[4]]].filter(x=>x[1]>0);return L.map(x=>`${x[0]}: ${fmt(x[1])}`).join('<br>')};
+  const vnrTip=i=>D.vnrIso.has(i)?'<br><span style="color:#e0a93b">Presents a VNR in July 2027</span>':'';
+  svg.selectAll('.vnr').data(W.features.filter(f=>D.vnrIso.has(f.properties.i))).join('path').attr('class','vnr').attr('d',path);
+  svg.append('g').selectAll('path').data(F.filter(f=>!cnt[f.properties.i])).join('path').attr('d',path).attr('class','land')
+    .on('mousemove',(e,f)=>{const i=f.properties.i;if(mapMode==='values'&&!(D.vnrIso.has(i)&&!box.classList.contains('novnr')))return hide();show(e,`<b>${E(f.properties.n)}</b><br>No SDG values here yet${mapMode==='gap'&&D.popd[i]?'<br>'+popTip(i):''}${mapMode==='values'?vnrTip(i):''}`)})
+    .on('mouseleave',hide);
+  rimg('base',1);
+  svg.append('g').selectAll('path').data(F.filter(f=>cnt[f.properties.i])).join('path').attr('d',path)
+    .attr('class','land has').style('fill',f=>col(cnt[f.properties.i])).style('fill-opacity',.95)
+    .on('mousemove',(e,f)=>{if(mapMode==='gap')return hide();const i=f.properties.i,n=cnt[i],rs=D.byC.get(isoC[i]);
+      show(e,`<b>${E(isoC[i])}</b><br>${n} value${n>1?'s':''} · ${[...new Set(rs.map(r=>'SDG '+g(r.i)))].slice(0,6).join(', ')}${vnrTip(i)}<br><span style="color:#8fe0e4">Select to open the country</span>`)})
+    .on('mouseleave',hide)
+    .on('click',(e,f)=>{if(mapMode==='values'){hide();location.hash='country-'+slug(isoC[f.properties.i])}});
+  rimg('ov',0);
+  svg.append('path').attr('d',path({type:'FeatureCollection',features:F})).attr('fill','none').attr('stroke','rgba(207,224,244,.28)').attr('stroke-width',.5).attr('pointer-events','none');
+  const leg=$('#mapLeg'),sub=$('#mapSub'),gl=$('#gapList');
+  if(mapMode==='values'){
+    $('#mapLbl').textContent='Where the values are';
+    sub.textContent=`${D.byC.size} countries have SDG values for refugees, IDPs or stateless people. Select a country to open it.`;
+    leg.innerHTML=`Number of values <span>1<i style="background:linear-gradient(90deg,#2a8f99,#c8f6f7)"></i>${d3.max(Object.values(cnt))}</span><span><i style="width:14px;height:10px;background:#16264f;border:1px solid rgba(207,224,244,.3)"></i>No values yet</span><label class="tog"><input type="checkbox" id="vnrT" ${box.classList.contains('novnr')?'':'checked'}><span style="display:inline-block;width:18px;height:0;border-top:3px solid #e0a93b"></span>Presents a VNR in 2027</label>`;
+    $('#vnrT').onchange=e=>box.classList.toggle('novnr',!e.target.checked);gl.innerHTML='';return;
+  }
+  // gap mode: one circle per country, sized by its displaced people; teal = has values, red outline = none
+  const big=f=>{if(f.geometry.type!=='MultiPolygon')return f;let best=null,ba=-1;f.geometry.coordinates.forEach(c=>{const x={type:'Polygon',coordinates:c},a=path.area(x);if(a>ba){ba=a;best=x}});return best};
+  const tot=i=>{const p=D.popd[i];return p?p[1]+p[2]+p[3]+p[4]:0};
+  const B=F.filter(f=>tot(f.properties.i)>=20000).map(f=>({f,i:f.properties.i,n:tot(f.properties.i),c:path.centroid(big(f)),cov:!!cnt[f.properties.i]})).sort((a,b)=>b.n-a.n);
+  const r=d3.scaleSqrt([0,d3.max(B,d=>d.n)],[0,30]);
+  svg.append('g').selectAll('circle').data(B).join('circle').attr('class',d=>'bub '+(d.cov?'cov':'gap')).attr('cx',d=>d.c[0]).attr('cy',d=>d.c[1]).attr('r',d=>Math.max(2.5,r(d.n)))
+    .on('mousemove',(e,d)=>show(e,`<b>${E(d.cov?isoC[d.i]:d.f.properties.n)}</b><br>${fmt(d.n)} displaced or stateless people<br>${popTip(d.i)}<br>${d.cov?`<span style="color:#8fe0e4">${cnt[d.i]} SDG value${cnt[d.i]>1?'s':''} · select to open</span>`:'<span style="color:#f06667">No SDG values yet</span>'}`))
+    .on('mouseleave',hide).on('click',(e,d)=>{if(d.cov){hide();location.hash='country-'+slug(isoC[d.i])}});
+  const all=Object.keys(D.popd).reduce((s,i)=>s+tot(i),0),cov=Object.keys(D.popd).filter(i=>cnt[i]).reduce((s,i)=>s+tot(i),0);
+  $('#mapLbl').textContent='Displaced people, with and without values';
+  sub.innerHTML=`The ${D.byC.size} countries with values are home to <b style="color:#fff">${fmt(cov)}</b> of the <b style="color:#fff">${fmt(all)}</b> refugees, asylum seekers, IDPs and stateless people counted worldwide (${Math.round(cov/all*100)}%).`;
+  leg.innerHTML=`<span><i style="width:12px;height:12px;border-radius:50%;background:rgba(76,195,201,.55);border:1.4px solid #8fe0e4"></i>Country with SDG values</span><span><i style="width:12px;height:12px;border-radius:50%;background:rgba(240,102,103,.16);border:1.4px solid #f06667"></i>No values yet</span><span>Circle size: displaced and stateless people, ${fmt(r.domain()[1])} for the largest</span><span class="small">Source: UNHCR Refugee Data Finder, figures as compiled for this site in October 2026. Countries under 20 thousand are left out.</span>`;
+  const G=B.filter(d=>!d.cov).slice(0,10);
+  gl.innerHTML=`<div class="lbl" style="margin-top:14px">Largest displaced populations with no SDG values yet</div><div class="gapl">${G.map(d=>`<span><b>${E(d.f.properties.n)}</b> ${fmt(d.n)}${D.vnrIso.has(d.i)?' <span class="vbadge">VNR 2027</span>':''}</span>`).join('')}</div><div class="btns" style="margin-top:10px"><a class="btn" href="#missing">Who could supply values for these countries →</a></div>`;
+}
+function relMap(iso,areas,o={}){
+  const m=D.cm[iso];if(!m)return '<p class="small">No map for this country yet.</p>';
+  const tint=(id,t)=>`<filter id="${id}" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feComponentTransfer><feFuncR type="table" tableValues="${t[0]}"/><feFuncG type="table" tableValues="${t[1]}"/><feFuncB type="table" tableValues="${t[2]}"/></feComponentTransfer></filter>`;
+  const k=iso+(o.id||''),img=(cp,cls,f)=>`<image class="relief ${cls}" href="site/relief/${iso}.jpg" x="0" y="0" width="${m.w}" height="${m.h}" preserveAspectRatio="none" clip-path="url(#rc${cp}-${k})"${f?` filter="url(#rt${cp}-${k})"`:''}/>`;
+  const pc=gp=>gp===0||gp===3?'pr':gp===2?'pi':'po';
+  const VBX={NOR:'160 250 240 300'},vb=o.vb||VBX[iso];const zf=vb?Math.max(.2,(+vb.split(' ')[2])/m.w):1;
+  return `<svg viewBox="${vb||'0 0 '+m.w+' '+m.h}" role="img" aria-label="Relief map of ${E(o.name||iso)}"><defs><clipPath id="rcl-${k}"><path d="${m.land}"/></clipPath>${m.near?`<clipPath id="rcn-${k}"><path d="${m.near}"/></clipPath>`:''}<pattern id="nah-${k}" width="${6*zf}" height="${6*zf}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="${6*zf}" height="${6*zf}" fill="#132247"/><line x1="0" y1="0" x2="0" y2="${6*zf}" stroke="rgba(207,224,244,.32)" stroke-width="${1.4*zf}"/></pattern>${tint('rtl-'+k,['.02 .086 .27','.035 .149 .38','.11 .31 .60'])}${tint('rtn-'+k,['.02 .063 .17','.04 .11 .24','.11 .25 .42'])}</defs>
+  ${m.near&&!(VBX[iso])?`<path class="near" d="${m.near}"/>${img('n','nb',1)}<path class="nearline" d="${m.near}"/>`:''}<path class="land" d="${m.land}"/>${img('l','base',1)}
+  <g clip-path="url(#rcl-${k})">${(areas||[]).map(a=>`<path class="ar${a.v==null?' na':''}" d="${a.d}" fill="${a.v!=null?a.fill:`url(#nah-${k})`}" data-n="${E(a.n)}" data-t="${E(a.tip)}"></path>`).join('')}</g>
+  ${img('l','ov',0)}<path class="landline" d="${m.land}"/>
+  ${(m.nlab||[]).map(l=>`<text class="nl" x="${l[0]}" y="${l[1]}" text-anchor="middle">${E(l[2])}</text>`).join('')}
+  ${o.pts?m.pts.map(p=>`<circle class="pt ${pc(p[2])}" cx="${p[0]}" cy="${p[1]}" r="${((m.pts.length>150?2:3)*(vb?Math.max(.25,(+vb.split(' ')[2])/m.w*1.6):1)).toFixed(2)}">${p[4]?`<title>${E(p[4])}</title>`:''}</circle>`).join(''):''}<g class="campg"></g></svg>`;
+}
+const GI=n=>`<img class="gi" src="sdg/${n}.png" alt="SDG ${n}" title="Goal ${n}" width="34" height="34">`;
+function cmpLabel(r){const c=r.cmp;if(!c)return '';return c.kind==='nat'?`Whole country ✱`:c.kind==='same'?'Whole population, same source':'Host population'}
+function dumb(r){
+  const v=r.v,c=r.cmp?.v,col=gc(r.i);
+  if(r.cmp?.kind==='range'){const x=r.cmp,ar=Object.entries(x.areas).map(([a,y])=>a+' '+y+'%').join(', ');
+    return `<div class="db" role="img" aria-label="${E(r.pop)} ${pct(v)}, ${E(x.label)} ${x.lo} to ${x.hi}%"><div class="tr"></div><div class="rg" style="left:${x.lo}%;width:${Math.max(1,x.hi-x.lo)}%" title="${E(ar)}"></div>${Object.values(x.areas).map(y=>`<div class="rt" style="left:${y}%"></div>`).join('')}<div class="d" style="left:${v}%;background:${col}"></div></div>
+  <div class="vals"><span><b>${pct(v)}</b> ${E(r.pop)}</span><span title="${E(ar)}"><b style="color:inherit">${x.lo}–${x.hi}%</b> ${E(x.label.toLowerCase())}</span></div>`}
+  return `<div class="db" role="img" aria-label="${E(r.pop)} ${pct(v)}${c!=null?', '+cmpLabel(r)+' '+pct(c):''}"><div class="tr"></div>${c!=null?`<div class="ln" style="left:${Math.min(v,c)}%;width:${Math.abs(v-c)}%"></div><div class="h${r.cmp.kind==='nat'?' nat':''}" style="left:${c}%"></div>`:''}<div class="d" style="left:${v}%;background:${col}"></div></div>
+  <div class="vals"><span><b>${pct(v)}</b> ${E(r.pop)}</span>${c!=null?`<span class="${r.cmp.kind==='nat'?'n':''}"><b style="color:inherit">${pct(c)}</b> ${E(r.cmp.kind==='nat'?r.cmp.label.replace('Whole country','whole country ✱'):r.cmp.kind==='same'?r.cmp.label.toLowerCase():'host population')}</span>`:'<span>No comparison in this source</span>'}</div>`;
+}
+function vrow(r,showC){
+  return `<div class="vrow">${GI(g(r.i))}
+  <div class="nm"><b>${E(r.i)} · ${E(D.name[r.i]||r.n)}</b>${r.pri?' <span class="small" title="EGRISS priority indicator">◆ priority</span>':''}<small>${showC?E(r.C)+' · ':''}${E(r.src)}, ${E(r.yr)}</small><small style="margin-top:3px"><span class="how${r.how==='calculated'?' c':''}">${r.how==='calculated'?'Calculated from survey data':'From a published report'}</span></small></div>
+  <div class="db-col">${dumb(r)}</div></div>`;
+}
+const KEY=`<div class="key"><span><i style="width:12px;height:12px;border-radius:50%;background:#7aa7e6"></i>Displaced group, in its goal colour</span><span><i style="width:3px;height:14px;background:#cfe0f4"></i>Host population or whole population, same source</span><span><i style="width:3px;height:14px;background:#e0a93b"></i>Whole country ✱ another source and year</span><span><i style="width:16px;height:10px;background:rgba(207,224,244,.22);border:1px solid rgba(207,224,244,.55)"></i>Range across areas, same survey</span></div>`;
+function feat(){
+  const r=D.rows.find(r=>r.c==='Mozambique'&&r.i==='1.4.2')||D.rows.find(r=>r.cmp?.kind==='host');
+  $('#feat').innerHTML=`${vrow(r,true)}<div style="margin-top:10px">${KEY}</div><div class="btns"><a class="btn pri" href="#country-${slug(r.C)}">See all values for ${E(r.C)}</a><a class="btn" href="#calculated">See how this value was calculated</a></div>`;
+}
+function ways(){
+  const nb=Object.keys(D.below.names).length;
+  const Wy=[['countries','Values by country',`${D.byC.size} countries, each with its values, comparisons and report pages.`],['indicators','The 14 priority indicators','Which have values, where, and what the official definition asks for.'],['calculated','How values were calculated',`${D.calc.reduce((a,i)=>a+i.rows.length,0)} survey calculations, each checked against the published figure.`],['below','Below country level',`Province, state or county values for ${BL().length} countries, ${BL().filter(x=>x[2]!=='tab').length} of them on a map.`],['vnr','Voluntary National Reviews 2027',`${Object.keys(D.vnr.countries).length} countries present in July 2027. What this site holds for each.`],['data','Data and downloads','The values, the method record and the scripts, as files.']];
+  $('#ways').innerHTML=Wy.map(([k,t,s])=>`<a class="way" href="#${k}"><b>${t} →</b>${s}</a>`).join('');
+}
+function whoHtml(iso){
+  const P=D.cover[iso]||[],O=D.orig[iso]||[];if(!P.length&&!O.length)return '';
+  const f=n=>n.toLocaleString('en'),mx=d3.max(O,o=>o.n)||1;
+  return `<div class="card"><div class="lbl">Who lives here</div>
+   ${P.length?`<table style="margin-top:6px"><tbody>${P.map(p=>`<tr><td><b>${E(p.group)}</b><br><small>${E(p.src)}, ${E(p.year)}</small></td><td style="text-align:right">${f(p.size)}</td><td>${p.covered?'<span style="color:var(--tealhi)">● values here</span>':'<span style="color:#f06667">○ no values yet</span>'}</td></tr>`).join('')}</tbody></table>`:''}
+   ${O.length?`<div class="lbl" style="margin-top:12px">Where refugees come from</div><div style="margin-top:6px">${O.map(o=>`<div class="obar"><span>${E(o.o)}</span><i style="width:${Math.max(2,o.n/mx*100)}%"></i><b>${f(o.n)}</b></div>`).join('')}</div><p class="small" style="margin-top:6px">Refugees and asylum seekers, five largest countries of origin. Source: UNHCR.</p>`:''}</div>`;
+}
+let cmI=null,cmG=null;
+function cmapHtml(iso,c){
+  const B=bsrc(iso);if(!B)return relMap(iso,null,{pts:1,name:c,id:'c'});
+  if(!B.codes.includes(cmI))cmI=B.codes[0];const GS=B.gfor?B.gfor(cmI):B.groups;if(!GS.includes(cmG))cmG=GS[0];const cs=colScale();
+  const areas=B.map.areas.map(a=>{const v=B.val(cmI,a.n,cmG);return {n:a.n,d:a.d,v,fill:v!=null?cs(v):null,tip:`${a.n}: ${v==null?'no value':pct(v)} · ${cmG}`}});
+  return `<div class="lbl" style="margin-bottom:6px">${E(B.what)}</div><div class="mchips">${B.codes.map(x=>`<button class="chip${x===cmI?' on':''}" data-ci="${x}"><i style="background:${gc(x)}"></i>${x} ${E(D.name[x]||'')}</button>`).join('')}</div>${GS.length>1?`<div class="seg" style="margin-bottom:8px;flex-wrap:wrap">${GS.map(x=>`<button class="${x===cmG?'on':''}" data-cg="${E(x)}">${E(x)}</button>`).join('')}</div>`:''}
+    ${relMap(iso,areas,{pts:1,name:c,id:'c',vb:B.map.vb})}${LEGEND()}${B.whole?'<p class="small">✱ Everyone living in the area, not only refugees. The points show where refugees live.</p>':''}`;
+}
+function bindCmap(iso,c){const box=$('#cmap');if(!box)return;const tip=$('#tip');
+  box.querySelectorAll('[data-ci]').forEach(b=>b.onclick=()=>{cmI=b.dataset.ci;redrawCmap(iso,c)});
+  box.querySelectorAll('[data-cg]').forEach(b=>b.onclick=()=>{cmG=b.dataset.cg;redrawCmap(iso,c)});
+  box.querySelectorAll('path.ar').forEach(p=>{p.onmousemove=e=>{tip.style.display='block';tip.style.left=e.clientX+14+'px';tip.style.top=e.clientY+10+'px';tip.textContent=p.dataset.t};p.onmouseleave=()=>tip.style.display='none'});}
+function redrawCmap(iso,c){const box=$('#cmap'),leg=[...box.querySelectorAll(':scope > .mleg')].pop();const keep=leg?leg.outerHTML:'';box.innerHTML=cmapHtml(iso,c)+keep;bindCmap(iso,c)}
+function cdetail(){
+  const c=curC,rs=D.byC.get(c);if(!rs)return;
+  document.querySelectorAll('#clist2 .crow').forEach(b=>b.classList.toggle('on',b.dataset.c===c));
+  const iso=rs[0].iso,pops=[...new Set(rs.map(r=>r.pop))],ev=D.ev[c]||D.ev[rs[0].c]||[];
+  const hasBelow=D.below.names[iso]||D.gen[iso];
+  const goals=d3.groups(rs.slice().sort((a,b)=>g(a.i)-g(b.i)||a.i.localeCompare(b.i,undefined,{numeric:true})),r=>g(r.i));
+  const nCalc=rs.filter(r=>r.how==='calculated').length,N=rs.length,nCmp=rs.filter(r=>r.cmp).length;
+  const pk=new Set((D.cm[iso]?.pts||[]).map(p=>p[2]===2?'pi':'pr'));
+  $('#cdetail').innerHTML=`<div class="hcard"><div class="eb" style="color:var(--sdg)">Country</div><h2 style="margin-top:4px">${E(c)}</h2>
+    <p class="lead" style="font-size:14.5px">${N} value${N>1?'s':''} for ${E(pops.join(', '))}.</p>
+    <div class="tiles" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      <div class="tile"><b>${N}</b><span>values</span><div class="split">${goals.map(([gg,L])=>`<i title="Goal ${gg}: ${L.length}" style="width:${L.length/N*100}%;background:${SDGC[gg]}"></i>`).join('')}</div><small>across ${goals.length} goal${goals.length>1?'s':''}</small></div>
+      <div class="tile"><b>${nCalc}</b><span>calculated from survey data</span><div class="split"><i style="width:${nCalc/N*100}%;background:var(--tealhi)"></i><i style="width:${(N-nCalc)/N*100}%;background:var(--sdg);opacity:.55"></i></div><small>${N-nCalc} from published reports</small></div>
+      <div class="tile"><b>${nCmp}</b><span>with a comparison</span><div class="split"><i style="width:${rs.filter(r=>r.cmp&&r.cmp.kind!=='nat').length/N*100}%;background:#cfe0f4"></i><i style="width:${rs.filter(r=>r.cmp?.kind==='nat').length/N*100}%;background:var(--gold)"></i></div><small>${rs.filter(r=>r.cmp&&r.cmp.kind!=='nat').length} same source · ${rs.filter(r=>r.cmp?.kind==='nat').length} whole country ✱</small></div>
+    </div>
+    <div class="btns"><a class="btn" href="../portal/index.html#sdg/${E(iso)}">See ${E(c)} on the portal map</a>${hasBelow?`<button class="btn" data-below="${E(iso)}">See values below country level</button>`:''}</div></div>
+    <div class="grid2" style="margin-top:12px;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)">
+     <div style="display:flex;flex-direction:column;gap:10px;position:sticky;top:70px">
+      <div class="card kmap" id="cmap" data-dl="country-map">${cmapHtml(iso,c)}<div class="mleg">${pk.has('pr')?'<span><i style="width:9px;height:9px;border-radius:50%;background:#7df3f7"></i>Refugee or asylum-seeker location</span>':''}${pk.has('pi')?'<span><i style="width:9px;height:9px;border-radius:50%;background:#ffd166"></i>IDP location</span>':''}<span class="small">Locations from GAIN examples</span></div></div>
+      ${whoHtml(iso)}
+      ${D.vnrIso.has(iso)?`<div class="vnrbox"><div class="lbl">Behind these values · VNR 2027</div><p style="margin-top:6px;color:var(--soft)">${E(c)} presents its Voluntary National Review at the ${E(D.vnr.forum)}. These ${N} values could feed it.</p><div class="btns"><a class="btn" href="vnr/${slug(c==='State of Palestine'?'palestine':c)}/">See how they could appear in the review</a></div></div>`:''}
+     </div>
+     <div data-dl="country-values">
+    <div style="margin-bottom:12px">${KEY}</div>
+    ${goals.map(([gg,L])=>`<div class="card" style="margin-top:10px;border-left:3px solid ${SDGC[gg]}"><div class="lbl" style="color:${SDGC[gg]}">Goal ${gg}</div>${L.map(r=>vrow(r)).join('')}</div>`).join('')}
+    ${rs.some(r=>r.cmp?.kind==='nat')?`<p class="note">✱ The whole-country figure comes from a different national source and year than the value for the displaced group. Use it for context, not as a like-for-like comparison. ${[...new Map(rs.filter(r=>r.cmp?.kind==='nat'&&r.cmp.url).map(r=>[r.cmp.url,r.cmp])).values()].map(c=>`<a href="${E(c.url)}">UN SDG country profile</a>`).join(' · ')}</p>`:''}
+     </div></div>
+    ${ev.length?`<div class="sec" style="margin-top:20px"><h3>The report pages these values come from</h3><p class="small" style="margin:4px 0 10px">${ev.length} page${ev.length>1?'s':''}. Select one to read it.</p><div class="gal">${ev.map((e,i)=>`<button data-ev="${i}"><img loading="lazy" src="${E(e.img)}" alt="Page ${E(e.pg)} of ${E(e.t)}"><small><b style="color:#fff">${E(e.i)} · ${E(e.v)}</b> ${E(e.pop)}<br>${E(e.p)}${e.pg?`, page ${E(e.pg)}`:''}</small></button>`).join('')}</div></div>`:''}`;
+  $('#cdetail').querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>{const e=ev[+b.dataset.ev];$('#dlgi').src=e.img;$('#dlgi').alt='Page '+e.pg;$('#dlgt').innerHTML=`<b style="color:#fff">${E(e.t)}</b><br>${E(e.p)}${e.pg?`, page ${E(e.pg)}`:''} · <a href="${E(e.u)}">Open the report</a>`;$('#dlg').showModal()});
+  bindCmap(iso,c);
+  $('#cdetail').querySelector('[data-below]')?.addEventListener('click',e=>{curB=e.target.dataset.below;location.hash='below';bchips()});
+}
+function icards(){
+  $('#icards').innerHTML=D.pri.map(i=>{const cs=[...new Set(D.rows.filter(r=>r.i===i).map(r=>r.C))];const n=cs.length;
+    return `<button class="icard${n?'':' none'}" style="--g:${gc(i)}" data-i="${i}"><span class="lbl">Goal ${g(i)} · ${i}</span><b>${E(D.name[i])}</b><div class="cnt">${Array.from({length:12},(_,k)=>`<i class="${k<n?'f':''}"></i>`).join('')}</div><small>${n?`${n} countr${n>1?'ies':'y'}`:'No value yet'}</small></button>`}).join('');
+  $('#icards').onclick=e=>{const b=e.target.closest('[data-i]');if(b)location.hash='indicator-'+b.dataset.i.replace(/\./g,'-')};
+  const oth=[...new Set(D.rows.filter(r=>!D.pri.includes(r.i)).map(r=>r.i))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+  $('#iother').innerHTML=oth.map(i=>`<button class="chip" data-i="${i}"><i style="background:${gc(i)}"></i>${i} ${E(D.name[i]||'')}</button>`).join('');
+  $('#iother').onclick=$('#icards').onclick;
+}
+function xrow(r){
+  const c=r.cmp,cv=c?(c.kind==='range'?(c.lo+c.hi)/2:c.v):null,d=cv==null?null:Math.round((r.v-cv)*10)/10;
+  return `<div class="xrow"><span><a href="#country-${slug(r.C)}"><b>${E(r.C)}</b></a><small>${E(r.pop)}, ${E(r.yr||'')}</small></span><div class="db-col">${dumb(r).split('<div class="vals">')[0]}</div><span class="gap">${d==null?'<small>no comparison</small>':`<b style="color:#fff">${d>0?'+':''}${d} pts</b><small>vs ${c.kind==='nat'?'whole country ✱':c.kind==='range'?'area range':c.kind==='same'?'whole population':'host'}</small>`}</span></div>`;
+}
+// ---------- downloads: an image of any map, the data of any chart or table ----------
+const DLCSV={
+  'world-map':()=>[['ISO','Country','SDG values','Refugees and asylum seekers','IDPs','Stateless','Others in need of international protection']].concat(Object.entries(D.popd).map(([i,p])=>[i,p[0],D.rows.filter(r=>r.iso===i).length,p[1],p[2],p[3],p[4]])),
+  'values-by-goal':()=>[['Goal','Values','Calculated from survey data','From a published report']].concat([...new Set(D.rows.map(r=>g(r.i)))].sort((a,b)=>a-b).map(gg=>{const x=D.rows.filter(r=>g(r.i)===gg);return [gg,x.length,x.filter(r=>r.how==='calculated').length,x.filter(r=>r.how!=='calculated').length]})),
+  'indicator':()=>rowsCsv(D.rows.filter(r=>r.i===curI)),
+  'country-values':()=>rowsCsv(D.byC.get(curC)||[]),
+};
+function rowsCsv(rs){return [['Country','SDG','Indicator','Population','Value (%)','Year','Source','How','Comparison','Comparison value (%)','Comparison source']].concat(rs.map(r=>[r.C,r.i,D.name[r.i]||r.n,r.pop,r.v,r.yr,r.src,r.how,r.cmp?r.cmp.label||r.cmp.kind:'',r.cmp?(r.cmp.kind==='range'?r.cmp.lo+'-'+r.cmp.hi:r.cmp.v):'',r.cmp?.src||'']))}
+const csvOf=rows=>rows.map(r=>r.map(x=>{x=String(x??'');return /[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x}).join(',')).join('\n');
+function saveBlob(b,name){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
+const tableRows=t=>[...t.rows].map(tr=>[...tr.cells].map(td=>td.innerText.replace(/\s+/g,' ').trim()));
+const dlName=k=>'egriss-sdg-'+k+(k.startsWith('country')&&curC?'-'+slug(curC):k==='indicator'&&curI?'-'+curI:k==='area-values'&&curB?'-'+curB.toLowerCase():'');
+async function toData(u){const b=await (await fetch(u)).blob();return await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)})}
+async function svgPng(svg,name){
+  const cl=svg.cloneNode(true),src=[svg,...svg.querySelectorAll('*')],dst=[cl,...cl.querySelectorAll('*')];
+  const PR=['fill','fill-opacity','stroke','stroke-width','stroke-opacity','stroke-linejoin','opacity','mix-blend-mode','font-family','font-size','font-weight','font-style','letter-spacing','text-anchor','display','visibility','vector-effect'];
+  src.forEach((n,i)=>{if(n.closest('defs'))return;const cs=getComputedStyle(n);dst[i].setAttribute('style',PR.map(p=>`${p}:${cs.getPropertyValue(p).replace(/url\("?[^#")]*#/g,'url("#')}`).join(';'))});
+  for(const im of cl.querySelectorAll('image')){const h=im.getAttribute('href');if(h&&!h.startsWith('data:'))im.setAttribute('href',await toData(h))}
+  const vb=svg.viewBox.baseVal,W=1600,H=Math.round(W*vb.height/vb.width);cl.setAttribute('width',W);cl.setAttribute('height',H);cl.setAttribute('xmlns','http://www.w3.org/2000/svg');
+  const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(cl));await img.decode();
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H+44;const x=cv.getContext('2d');x.fillStyle='#0a1430';x.fillRect(0,0,W,H+44);x.drawImage(img,0,0,W,H);
+  x.fillStyle='#8b98b3';x.font='20px "IBM Plex Sans",sans-serif';x.fillText('EGRISS · SDG indicators for refugees, IDPs and stateless people · egrisstats.github.io/gain_sdg_workstream',18,H+29);
+  cv.toBlob(b=>saveBlob(b,name),'image/png');
+}
+function dlbars(){document.querySelectorAll('[data-dl]').forEach(el=>{
+  if(el.querySelector(':scope > .dlbar'))return;const k=el.dataset.dl,svg=el.querySelector('svg'),tb=el.querySelector('table');if(!svg&&!tb&&!DLCSV[k])return;
+  const b=document.createElement('div');b.className='dlbar';b.innerHTML=(svg?'<button data-png>↓ Image (PNG)</button>':'')+(DLCSV[k]||tb?'<button data-csv>↓ Data (CSV)</button>':'');
+  b.onclick=e=>{const t=e.target.closest('button');if(!t)return;
+    if(t.hasAttribute('data-png')){t.disabled=true;svgPng(el.querySelector('svg'),dlName(k)+'.png').finally(()=>t.disabled=false)}
+    else saveBlob(new Blob(['\ufeff'+csvOf(DLCSV[k]?DLCSV[k]():tableRows(el.querySelector('table')))],{type:'text/csv;charset=utf-8'}),dlName(k)+'.csv')};
+  el.appendChild(b)})}
+new MutationObserver(()=>{clearTimeout(dlbars.t);dlbars.t=setTimeout(dlbars,120)}).observe(document.body,{childList:true,subtree:true});
+function missing(){
+  const f=n=>n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,'')+' million':n>=1e3?Math.round(n/1e3).toLocaleString('en')+' thousand':n.toLocaleString('en');
+  const G=D.gaps,tot=G.reduce((s,x)=>s+x.pop.reduce((a,b)=>a+b,0),0);
+  $('#gaplead').innerHTML=`The ${G.length} countries with the largest displaced and stateless populations that have no SDG values on this site yet: ${f(tot)} people. For each, the statistics office to approach and the organisations already working on data for displaced people there.`;
+  const L=['Refugees and asylum seekers','IDPs','Stateless','Others in need of international protection'];
+  $('#gtb').innerHTML=G.map(x=>`<tr><td><b>${E(x.n)}</b>${D.vnrIso.has(x.iso)?' <span class="vbadge">VNR 2027</span>':''}</td>
+    <td><b style="color:#fff">${f(x.pop.reduce((a,b)=>a+b,0))}</b>${x.pop.map((v,j)=>v?`<small style="display:block">${L[j]}: ${f(v)}</small>`:'').join('')}</td>
+    <td>${E(x.nso||'–')}</td>
+    <td>${x.ex.length?x.ex.slice(0,4).map(e=>`<small style="display:block;margin-bottom:4px"><b style="color:var(--soft)">${E(e[2])}</b>, ${E(e[0]||'')}: ${e[4]?`<a href="${E(e[4])}">${E(e[1])}</a>`:E(e[1])}${e[3]?` <span style="color:var(--dim)">(${E(e[3])})</span>`:''}</small>`).join('')+(x.ex.length>4?`<small>and ${x.ex.length-4} more</small>`:''):'<small>No GAIN example yet</small>'}
+      ${x.idq.length?`<small style="display:block;color:var(--gold)">ID Questions: ${x.idq.length} questionnaire${x.idq.length>1?'s':''} in the question bank</small>`:''}</td></tr>`).join('');
+}
+function heat(){
+  const cols=D.pri,cs=D.cs.filter(c=>D.byC.get(c).some(r=>cols.includes(r.i))),sc=colScale();
+  $('#hm').innerHTML=`<thead><tr><th>Country</th>${cols.map(i=>`<th><button class="hmh" data-hi="${i}" title="${E(D.name[i])}">${GI(g(i))}<span>${i}</span></button></th>`).join('')}</tr></thead><tbody>${cs.map(c=>{const rs=D.byC.get(c);
+    return `<tr><td><a href="#country-${slug(c)}">${E(c)}</a></td>${cols.map(i=>{const x=rs.filter(r=>r.i===i);if(!x.length)return '<td></td>';const v=x[0].v;
+      return `<td><span class="hc" style="background:${sc(v)};color:${v>55?'#0a1430':'#fff'}" title="${E(x.map(r=>r.pop+': '+pct(r.v)).join(' · '))}">${Math.round(v)}${x.length>1?'<sup>+</sup>':''}</span></td>`}).join('')}</tr>`}).join('')}</tbody>`;
+  $('#hm').onclick=e=>{const b=e.target.closest('[data-hi]');if(b)location.hash='indicator-'+b.dataset.hi.replace(/\./g,'-')};
+}
+function idetail(){
+  document.querySelectorAll('#icards .icard,#iother .chip').forEach(b=>b.classList.toggle('on',b.dataset.i===curI));
+  if(!curI){$('#idetail').innerHTML='';return}
+  const rs=D.rows.filter(r=>r.i===curI).sort((a,b)=>a.C.localeCompare(b.C)),k=D.calc.find(x=>x.code===curI);
+  $('#idetail').innerHTML=`<div class="hcard" style="border-left-color:${gc(curI)}"><div class="lbl" style="color:${gc(curI)}">Goal ${g(curI)} · SDG ${E(curI)}${D.pri.includes(curI)?' · EGRISS priority':''}</div><h2 style="margin-top:4px">${E(D.name[curI])}</h2>
+   ${k?`<div class="defs"><div><span class="lbl">Who is counted</span><p>${E(k.numerator)}</p></div><div><span class="lbl">Out of</span><p>${E(k.denominator)}</p></div></div><p class="small"><b style="color:var(--soft)">Official definition:</b> ${E(k.official)}</p>${k.check?`<p class="note">${E(k.check)}</p>`:''}`:''}
+   ${rs.length?`<p class="lead" style="margin-top:10px">${rs.length} value${rs.length>1?'s':''} in ${new Set(rs.map(r=>r.C)).size} countries.</p>`:`<p class="note" style="margin-top:10px">No value yet. None of the surveys or reports found so far measures this for a displaced group. The outreach tab lists the sources that could.</p>`}</div>
+   ${rs.length?`<div class="card" data-dl="indicator" style="margin-top:10px"><div class="lbl">Across countries, from highest to lowest</div><div class="xhead"><span></span><span style="display:flex;justify-content:space-between"><span>0%</span><span>100%</span></span><span>Displaced minus comparison</span></div>${rs.slice().sort((a,b)=>b.v-a.v).map(xrow).join('')}<div style="margin-top:10px">${KEY}</div></div>
+   <details class="card" style="margin-top:10px"><summary>Every value with its source</summary>${rs.map(r=>vrow(r,true)).join('')}</details>`:''}
+   ${k?`<div class="btns"><button class="btn" id="tok">See how these values were calculated</button></div>`:''}`;
+  $('#tok')?.addEventListener('click',()=>{curK=curI;kchips();location.hash='calculated'});
+  $('#idetail').scrollIntoView({block:'start'});
+}
+function kchips(){
+  curK=curK||D.calc[0].code;
+  $('#kchips').innerHTML=D.calc.map(k=>`<button class="chip${k.code===curK?' on':''}" data-k="${k.code}"><i style="background:${gc(k.code)}"></i>${k.code} ${E(k.name)}${k.priority?' ◆':''}</button>`).join('');
+  $('#kchips').onclick=e=>{const b=e.target.closest('[data-k]');if(b){curK=b.dataset.k;kchips()}};
+  const k=D.calc.find(x=>x.code===curK),col=gc(curK);
+  $('#kdetail').innerHTML=`<div class="hcard" style="border-left-color:${col}"><div class="lbl" style="color:${col}">SDG ${E(k.code)}${k.priority?' · EGRISS priority':''} · ${k.rows.length} survey${k.rows.length>1?'s':''}</div><h2 style="margin-top:4px">${E(k.name)}</h2>
+   <div class="defs"><div><span class="lbl">Who is counted</span><p>${E(k.numerator)}</p></div><div><span class="lbl">Out of</span><p>${E(k.denominator)}</p></div></div>
+   <p class="small"><b style="color:var(--soft)">Official definition:</b> ${E(k.official)}</p>${k.check?`<p class="note">${E(k.check)}</p>`:''}</div>
+   ${k.rows.map((r,i)=>{const v=r.v||{},rc=v.rc||[],pub=v.pub||[],n=v.n||[];
+     return `<details class="sv"${i===0?' open':''}><summary><span><b style="font:600 16px var(--head)">${E(r.country)} · ${E(r.year)}</b><br><span class="small">${E(r.fam||r.src)}</span></span>
+      <span class="bars2">${[[r.g1,r.r],[r.g2,r.h]].filter(x=>x[0]&&x[1]!=null).map(([gn,val],j)=>`<span class="bar"><span>${E(gn)}</span><span class="t"><i style="width:${val}%;background:${j?'#cfe0f4':col}"></i></span><b>${pct(val)}</b></span>`).join('')}</span></summary>
+      <div class="in"><dl class="kv"><dt>Asked</dt><dd>${E(r.what)} ${(r.vars||[]).map(x=>`<code>${E(x)}</code>`).join(' ')}</dd><dt>Counted</dt><dd>${E(r.rule)}</dd><dt>Among</dt><dd>${E(r.den)}</dd><dt>Groups</dt><dd><code>${E(r.gv)}</code> ${E((r.gc||[]).join(' · '))}</dd><dt>Weight</dt><dd>${r.w?`<code>${E(r.w)}</code>`:'No weight in the file; unweighted'}</dd><dt>File</dt><dd><code>${E(r.file)}</code></dd></dl>
+      ${rc.length?`<p style="margin-top:10px;color:var(--soft)"><span class="${v.st==='ok'?'ok':''}">${v.st==='ok'?'✓ Matches the published figure.':'Differs from the published figure.'}</span> Recalculated from the file: ${rc.map(pct).join(' and ')}. Published: ${pub.map(pct).join(' and ')}.${n.length?` Records: ${n.map(x=>x.toLocaleString('en')).join(' and ')}.`:''}</p>`:''}
+      ${v.note?`<p class="note">${E(v.note)}</p>`:''}</div></details>`}).join('')}`;
+}
+const BL=()=>{const L=[];const b=D.below;
+  Object.keys(b.maps).forEach(i=>b.surveys[i]&&L.push([i,b.names[i],'map']));
+  Object.keys(D.gen).forEach(k=>{const G=D.gen[k],i=G.iso||k;L.push([k,G.cname+(L.some(x=>x[0]===i)?', whole population':''),'gen'])});
+  Object.keys(b.names).forEach(i=>{if(!L.some(x=>x[0]===i))L.push([i,b.names[i],'tab'])});return L};
+function bchips(){
+  const L=BL();curB=curB||L[0][0];if(!L.some(x=>x[0]===curB))curB=L[0][0];
+  $('#bchips').innerHTML=L.map(([i,n,t])=>`<button class="chip${i===curB?' on':''}" data-b="${i}">${E(n)}${t!=='tab'?' · map':''}</button>`).join('');
+  $('#bchips').onclick=e=>{const x=e.target.closest('[data-b]');if(x){curB=x.dataset.b;bchips()}};
+  const [iso,name,type]=L.find(x=>x[0]===curB);
+  if(type==='gen')return genView(iso,name);
+  if(type==='map')return fdsView(iso,name);
+  tabView(iso,name);
+}
+let bInd=null,bGrp=null;
+const RAMP=['#5468d4','#2fa4ae','#8fe0e4','#f7efb0'];
+function colScale(){return d3.scaleLinear([0,33,66,100],RAMP).clamp(true)}
+const LEGEND=(extra='')=>`<div class="mleg">0%<i style="background:linear-gradient(90deg,${RAMP.join(',')})"></i>100%${extra}<span><i style="width:16px;height:11px;background:repeating-linear-gradient(45deg,#132247 0 3px,rgba(207,224,244,.45) 3px 4.4px)"></i>No value or not sampled</span></div>`;
+function mapSvg(m,valOf,tipOf,camps,iso){
+  const cs=colScale();
+  return relMap(iso,m.areas.map(a=>{const v=valOf(a.n);return {n:a.n,d:a.d,v,fill:v!=null?cs(v):null,tip:tipOf(a.n,v)}}),{id:'b',vb:m.vb})+LEGEND(`<span><i style="width:10px;height:10px;border-radius:50%;background:#0a1430;border:2px solid #fff"></i>${camps}</span>`);
+}
+// values below country level for a country, in one shape for the country page and the section
+function bsrc(iso){const b=D.below;
+  if(b.maps[iso]&&b.surveys[iso]){const S=b.surveys[iso],V=b.values[iso]||{},al=S.alias||{};
+    return {codes:Object.keys(V),groups:S.g,gfor:c=>S.g.filter(x=>Object.keys(V[c].areas).some(k=>k.endsWith('|'+x))),map:b.maps[iso],what:`${S.survey}, by ${S.unit}`,
+      val:(c,n,gp)=>{const A=V[c].areas,x=A[(al[n]||n)+'|'+gp]||A[n+'|'+gp];return x?x[0]:null}}}
+  const G=D.gen[iso];if(G&&G.map)return {codes:Object.keys(G.ind),groups:['Whole population ✱'],map:G.map,what:`Whole population ✱, ${G.name||'Demographic and Health Survey '+G.year}, by area`,val:(c,n)=>G.ind[c].vals[n]??null,whole:1};
+  return null}
+function bindTips(){
+  const tip=$('#tip');$('#bmap').querySelectorAll('path.ar').forEach(p=>{p.onmousemove=e=>{tip.style.display='block';tip.style.left=e.clientX+14+'px';tip.style.top=e.clientY+10+'px';tip.textContent=p.dataset.t};p.onmouseleave=()=>tip.style.display='none'});
+}
+function campDots(names){
+  const g0=$('#bmap .campg');if(!g0)return;const ns='http://www.w3.org/2000/svg';
+  $('#bmap').querySelectorAll('path.ar').forEach(p=>{if(names.includes(p.dataset.n)){const b=p.getBBox(),c=document.createElementNS(ns,'circle');c.setAttribute('class','camp');c.setAttribute('cx',b.x+b.width/2);c.setAttribute('cy',b.y+b.height/2);c.setAttribute('r',7);g0.appendChild(c)}});
+}
+function indPicker(codes,cur,attr){return `<div class="chips" style="margin:10px 0">${codes.map(c=>`<button class="chip${c===cur?' on':''}" ${attr}="${c}"><i style="background:${gc(c)}"></i>${c} ${E(D.name[c]||'')}</button>`).join('')}</div>`}
+function genView(iso,name){
+  const G=D.gen[iso],codes=Object.keys(G.ind),key=iso;iso=G.iso||iso;if(!codes.includes(bInd))bInd=codes[0];const I=G.ind[bInd];
+  const campN=Object.entries(G.camps||{});
+  $('#bdetail').innerHTML=`<div class="grid2"><div class="card"><div class="lbl">${E(name)} · whole population ✱ by area, ${E(G.name||'DHS '+G.year)}</div>${indPicker(codes,bInd,'data-gi')}<div id="bmap" class="kmap">${mapSvg(G.map,n=>I.vals[n],(n,v)=>`${n}: ${v==null?'no value':pct(v)+' of '+I.what}${G.camps?.[n]?` · ${G.camps[n][0]} camp${G.camps[n][0]>1?'s':''} or sites`:''}`,'Area with refugee camps or sites',iso)}</div></div>
+   <div><div class="hcard"><h3>${E(D.name[bInd]||bInd)}: ${E(I.what)}</h3><p class="lead" style="font-size:14px">Whole population of each area, from the ${E(G.name||G.survey.replace(/(\d{4})DHS/,' $1 DHS'))}. National: <b style="color:#fff">${pct(I.nat)}</b>. The camps show where refugees live; the survey does not separate them.</p></div>
+   <div class="card" style="margin-top:10px"><table><thead><tr><th>Areas with camps</th><th>Whole population</th><th>Camps or sites</th></tr></thead><tbody>${campN.map(([n,[k,L]])=>`<tr><td><b>${E(n)}</b></td><td>${pct(I.vals[n])}</td><td>${k} <small>${E(L.slice(0,4).join(', '))}${L.length>4?'…':''}</small></td></tr>`).join('')}</tbody></table></div>
+   <p class="note">✱ Not a value for refugees. The survey covers everyone living in the area. Source: <a href="https://www.statcompiler.com/">DHS STATcompiler</a>.</p></div></div>`;
+  $('#bdetail').querySelectorAll('[data-gi]').forEach(b=>b.onclick=()=>{bInd=b.dataset.gi;genView(key,name)});
+  bindTips();campDots(campN.map(x=>x[0]));
+}
+function fdsView(iso,name){
+  const S=D.below.surveys[iso],V=D.below.values[iso]||{},codes=Object.keys(V);if(!codes.includes(bInd))bInd=codes[0];
+  const A=V[bInd].areas,al=S.alias||{},grps=S.g.filter(x=>Object.keys(A).some(k=>k.endsWith('|'+x)));if(!grps.includes(bGrp))bGrp=grps[0];
+  const val=n=>{const k=(al[n]||n)+'|'+bGrp,x=A[k]||A[n+'|'+bGrp];return x?x[0]:null};
+  const nn=n=>{const k=(al[n]||n)+'|'+bGrp,x=A[k]||A[n+'|'+bGrp];return x?x[1]:null};
+  const nat=V[bInd].nat||{};
+  $('#bdetail').innerHTML=`<div class="grid2"><div class="card"><div class="lbl">${E(name)} · ${E(S.survey)} · by ${E(S.unit)}</div>${indPicker(codes,bInd,'data-fi')}
+   <div class="chips" style="margin-bottom:10px">${grps.map(x=>`<button class="chip${x===bGrp?' on':''}" data-fg="${E(x)}">${E(x)}</button>`).join('')}</div>
+   <div id="bmap" class="kmap">${mapSvg(D.below.maps[iso],val,(n,v)=>`${n}: ${v==null?'not sampled':pct(v)+(nn(n)==null?' · whole population, DHS 2017-18':' · '+nn(n)+' records')}`,'Camp',iso)}</div></div>
+   <div><div class="hcard"><h3>${E(D.name[bInd]||bInd)}</h3><p class="lead" style="font-size:14px">Calculated from the survey file with the same definition as the national value${S.wtxt===''?'':', '+E(S.wtxt||'using the '+(S.wl||'survey weight'))}.${S.note?' '+E(S.note):''}${S.dhs&&grps.includes(S.dhs.group)?`<br><small>✱ ${E(S.dhs.note)} A different survey and year from the refugee values: use it for context.</small>`:''}${D.below.maps[iso].src?`<br><small>${E(D.below.maps[iso].src)}</small>`:''}</p>
+   <div class="bars2" style="margin-top:10px">${grps.filter(x=>nat[x]).map((x,j)=>`<span class="bar"><span>${E(x)}, national</span><span class="t"><i style="width:${nat[x][0]}%;background:${j?'#cfe0f4':gc(bInd)}"></i></span><b>${pct(nat[x][0])}</b></span>`).join('')}</div></div>
+   <div class="card" style="margin-top:10px"><table><thead><tr><th>${E(S.unit)}</th>${grps.map(x=>`<th>${E(x)}</th>`).join('')}</tr></thead><tbody>${[...new Set(Object.keys(A).map(k=>k.split('|')[0]))].sort().map(a=>`<tr><td><b>${E(a)}</b></td>${grps.map(x=>{const y=A[a+'|'+x];return `<td>${y?`${pct(y[0])} ${y[1]==null?'<small>DHS</small>':`<small>n=${y[1].toLocaleString('en')}</small>${y[1]<50?' <small style="color:var(--gold)">small</small>':''}`}`:'<small>not sampled</small>'}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>
+   <p class="small" style="margin-top:8px">n is the number of records. Values from fewer than 50 records are marked small; read them with care.</p></div></div>`;
+  $('#bdetail').querySelectorAll('[data-fi]').forEach(b=>b.onclick=()=>{bInd=b.dataset.fi;fdsView(iso,name)});
+  $('#bdetail').querySelectorAll('[data-fg]').forEach(b=>b.onclick=()=>{bGrp=b.dataset.fg;fdsView(iso,name)});
+  bindTips();
+}
+function tabView(iso,name){
+  const T=D.below.tables[iso],V=D.below.values[iso],R=D.below.report_tables?.[iso];let html='';
+  const grid=(unit,A,nm)=>{const ks=Object.keys(A),gs=[...new Set(ks.map(k=>k.split('|')[1]))],as=[...new Set(ks.map(k=>k.split('|')[0]))];
+    return `<table class="stack"><thead><tr><th>${E(unit)}</th>${gs.map(x=>`<th>${E(x)}</th>`).join('')}</tr></thead><tbody>${as.map(a=>`<tr><td><b>${E(nm?.[a]||a)}</b></td>${gs.map(x=>{const y=A[a+'|'+x];return `<td>${y?`${pct(y[0])} <small>n=${y[1].toLocaleString('en')}</small>`:'<small>not sampled</small>'}</td>`}).join('')}</tr>`).join('')}</tbody></table>`};
+  if(T)html+=Object.entries(T.ind).map(([c,A])=>`<div class="card" style="margin-top:10px;border-left:3px solid ${gc(c)}"><h3>${E(c)} · ${E(D.name[c]||c)}</h3>${grid(T.unit,A,T.names)}</div>`).join('');
+  if(V)html+=Object.entries(V).map(([c,o])=>`<div class="card" style="margin-top:10px;border-left:3px solid ${gc(c)}"><h3>${E(c)} · ${E(D.name[c]||c)}</h3>${grid(D.below.surveys[iso]?.unit||'Area',o.areas||{})}</div>`).join('');
+  if(R)html+=Object.values(R.ind).map(o=>`<div class="card" style="margin-top:10px"><h3>${E(o.n)}</h3><p class="small">${E(o.num)}. ${E(R.src)}, ${E(o.tbl)}.</p><table><thead><tr><th>${E(R.unit)}</th><th>Value</th></tr></thead><tbody>${Object.entries(o.vals).map(([a,y])=>`<tr><td><b>${E(a)}</b></td><td>${pct(y[0])} <small>of ${y[1].toLocaleString('en')} ${E(o.nl)}</small></td></tr>`).join('')}</tbody></table></div>`).join('');
+  const lv=D.below.levels.find(l=>(LONG[l.country]||l.country)===name||l.country===name);
+  $('#bdetail').innerHTML=`<div class="hcard"><h3>${E(name)}</h3><p class="lead" style="font-size:14px">${lv?E(`${lv.survey}. ${lv.level}. ${lv.note||''}`):'Values by area, with the same definition as the national value.'} No outlines for these areas yet, so there is no map.</p></div>${html||'<p class="note">No table for this country yet.</p>'}`;
+}
+function vnr(){
+  const vc=D.vnr.countries,have=D.cs.filter(c=>vc[D.byC.get(c)[0].iso]),oc=new Set(D.out.map(o=>o.c));
+  const rows=Object.entries(vc).map(([iso,n])=>{const rs=D.rows.filter(r=>r.iso===iso);return {iso,n,rs,o:oc.has(n)}}).sort((a,b)=>b.rs.length-a.rs.length||b.o-a.o||a.n.localeCompare(b.n));
+  const nO=rows.filter(r=>!r.rs.length&&r.o).length,T=rows.length,none=rows.filter(r=>!r.rs.length&&!r.o);
+  $('#vnrno').textContent=`No values or sources yet (${none.length}): `+none.map(r=>r.n).join(', ')+'.';
+  $('#vnrt').innerHTML=[[T,'countries present in July 2027',`<div class="split"><i style="width:100%;background:rgba(224,169,59,.5)"></i></div>`],[have.length,'have values on this site',`<div class="split"><i style="width:${have.length/T*100}%;background:var(--sdg)"></i></div>`],[nO,'more have a source we are pursuing',`<div class="split"><i style="width:${have.length/T*100}%;background:transparent"></i><i style="width:${nO/T*100}%;background:var(--gold)"></i></div>`]].map(([a,b,c])=>`<div class="tile"><b>${a}</b><span>${b}</span>${c}</div>`).join('');
+  $('#vnrm').innerHTML=`<thead><tr><th>Country</th>${D.pri.map(i=>`<th title="${i} ${E(D.name[i])}"><img src="sdg/${g(i)}.png" alt="SDG ${g(i)}" width="22" height="22" style="display:block;margin:0 auto 2px"><span style="font-size:10px">${i}</span></th>`).join('')}<th>Other</th></tr></thead><tbody>${rows.map(r=>{const has=new Set(r.rs.map(x=>x.i)),oth=r.rs.filter(x=>!D.pri.includes(x.i)).length,c=r.rs[0]?.C;
+    return `<tr class="${r.rs.length?'':'dim'}"><td>${r.rs.length?`<a href="#country-${slug(c)}"><b>${E(r.n)}</b></a>`:E(r.n)}${!r.rs.length&&r.o?' <small style="color:var(--gold)">outreach</small>':''}</td>${D.pri.map(i=>`<td><i class="cell${has.has(i)?'':r.o&&!r.rs.length?' o':''}" style="${has.has(i)?'background:'+gc(i):''}" title="${E(r.n)} · ${i}${has.has(i)?': value held':''}"></i></td>`).join('')}<td>${oth||''}</td></tr>`}).filter((x,i)=>rows[i].rs.length||rows[i].o).join('')}</tbody>`;
+  $('#vnrlead').textContent=`${Object.keys(vc).length} countries present their review of progress on the SDGs at the ${D.vnr.forum}. This site holds SDG values for refugees, IDPs or stateless people for ${have.length} of them.`;
+  const MK=[['Kenya','kenya',"Kenya's 2024 review"],['Uganda','uganda',"Uganda's 2024 review"],['Zambia','zambia',"Zambia's 2023 review"],['Honduras','honduras',"Honduras's 2024 review, in Spanish"],['Colombia','colombia',"Colombia's 2024 review, in Spanish"],['State of Palestine','palestine','the UN recommended outline'],['Any country','chapter','a stand-alone chapter on displaced and stateless people']];
+  $('#vnrc').innerHTML=MK.map(([n,sl,l])=>`<a class="way" href="vnr/${sl}/"><b>${E(n)} →</b>Laid out like ${E(l)}.</a>`).join('');
+}
+function dl(){
+  const B='data/';
+  const F=[['CSV','All values, with source and comparison','gain_sdg_values_promoted.csv','One row per country, indicator and group.'],['CSV','Values calculated from survey data','gain_sdg_values_calculated.csv','With the variables, rule and weight used.'],['JSON','Values below country level','sdg_below_country.json','By province, state, county or district, with record counts.'],['JSON','Whole-country comparisons','sdg_national.json','The national figure, year and source for each comparison marked ✱.'],['Text','Method record','GAIN_SDG_methodology_record.md','How each indicator was derived, survey by survey.'],['JSON','Survey datasets used','sdg_datasets.json','Where each survey file is held and under which licence.']];
+  F.push(['Script','The script run on the Forced Displacement Survey files','../tools/fds_values.py','South Sudan 2023, Pakistan 2024, Zambia 2025. It writes percentages only.']);
+  $('#dstb').innerHTML=D.ds.map(d=>`<tr><td><b>${E(d.country)}</b></td><td>${E(d.survey)}</td><td>${E(d.year)}</td><td>${d.indicators.map(i=>`<span class="tag" style="background:${gc(i)}">${E(i)}</span>`).join(' ')}</td><td>${d.url?`<a href="${E(d.url)}">${E(d.holder||'Link')}</a>`:`<small>${E(d.holder||'Holder and link still to add')}</small>`}</td></tr>`).join('');
+  $('#dl').innerHTML=F.map(([t,n,f,s])=>`<a href="${B+f}"><span>${t}</span><b>${n}</b><small>${s} <code>${f}</code></small></a>`).join('');
+}
+function outreach(){
+  const ks=['All',...new Set(D.out.map(o=>o.kind))];
+  const draw=()=>{$('#ochips').innerHTML=ks.map(k=>`<button class="chip${k===curO?' on':''}" data-o="${E(k)}">${E(k)}${k==='All'?` · ${D.out.length}`:` · ${D.out.filter(o=>o.kind===k).length}`}</button>`).join('');
+    $('#otb').innerHTML=D.out.filter(o=>curO==='All'||o.kind===curO).map(o=>`<tr><td><b>${E(o.c)}</b></td><td>${E(o.what)}<br><small>${E(o.who)} · ${E(o.pop)}</small></td><td>${E(o.ask)}</td><td><span class="st">${E(o.st)}</span></td></tr>`).join('');};
+  $('#ochips').onclick=e=>{const b=e.target.closest('[data-o]');if(b){curO=b.dataset.o;draw()}};draw();
+}
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script src="../shell.js?v=1798104021"></script><script src="../gap.js?v=1798104021"></script><script src="../ssimple.js?v=1798104021"></script>
+</body>
+</html>

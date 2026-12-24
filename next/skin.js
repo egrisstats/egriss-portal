@@ -1,0 +1,16 @@
+/* the new layer washes over the globe: a soft, curved wave of light; behind it the old colours have melted into the new ones */
+const SKIN={ms:2100,ease:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,soft:x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},calm:matchMedia('(prefers-reduced-motion: reduce)').matches,
+ over(ctx,src,W,H,cx,cy,R,p,col){const d=ctx.canvas.width/W,t=this.tmp||(this.tmp=document.createElement('canvas'));if(t.width!==ctx.canvas.width||t.height!==ctx.canvas.height){t.width=ctx.canvas.width;t.height=ctx.canvas.height}
+  const c=t.getContext('2d'),ox=cx-R*2.1,oy=cy-R*.9,near=R*.75,far=R*3.75,F=R*1.25,e=near-F+(far-near+F)*p,ring=(x,stops)=>{const g=x.createRadialGradient(ox,oy,Math.max(0,e),ox,oy,Math.max(.01,e+F));stops.forEach(s=>g.addColorStop(s[0],s[1]));return g};
+  // what is left of the old layer: gone inside the wave, untouched outside, a long soft blend between
+  c.setTransform(d,0,0,d,0,0);c.globalCompositeOperation='source-over';c.clearRect(0,0,W,H);c.drawImage(src,0,0,W,H);c.globalCompositeOperation='destination-in';c.fillStyle=ring(c,[[0,'rgba(0,0,0,0)'],[.25,'rgba(0,0,0,.1)'],[.5,'rgba(0,0,0,.5)'],[.75,'rgba(0,0,0,.9)'],[1,'#000']]);c.fillRect(0,0,W,H);
+  ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.drawImage(t,0,0,W,H);
+  // the light travelling with it, only on the sphere
+  const n=parseInt(col.slice(1),16),q=a=>`rgba(${n>>16},${n>>8&255},${n&255},${a*Math.sin(Math.PI*p)})`;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.clip();ctx.globalCompositeOperation='screen';ctx.fillStyle=ring(ctx,[[0,q(0)],[.3,q(.12)],[.5,q(.42)],[.7,q(.12)],[1,q(0)]]);ctx.fillRect(0,0,W,H);ctx.restore()},
+ keep(o){try{sessionStorage.setItem('globe',JSON.stringify({...o,t:Date.now()}))}catch(e){try{delete o.img;sessionStorage.setItem('globe',JSON.stringify({...o,t:Date.now()}))}catch(e){}}},
+ take(){try{const g=JSON.parse(sessionStorage.getItem('globe'));sessionStorage.removeItem('globe');return g&&Date.now()-g.t<20000?g:null}catch(e){return null}}};
+{const st=document.createElement('style');st.textContent=`@view-transition{navigation:auto}#stage{view-transition-name:globe}::view-transition-group(globe){z-index:5}
+.around{display:grid!important;grid-template-columns:320px minmax(0,1fr) 320px!important;gap:16px!important;align-items:start}.around>.side{display:flex;flex-direction:column;gap:14px;min-width:0}.around>.under{grid-column:1/-1}
+@keyframes outL{from{opacity:0;transform:translateX(46px)}}@keyframes outR{from{opacity:0;transform:translateX(-46px)}}@keyframes outU{from{opacity:0;transform:translateY(-22px)}}
+@media(prefers-reduced-motion:no-preference){.around.flowin .sideL>*{animation:outL .6s cubic-bezier(.2,.7,.2,1) both}.around.flowin .sideR>*{animation:outR .6s cubic-bezier(.2,.7,.2,1) both}.around.flowin>.under>*{animation:outU .6s .35s cubic-bezier(.2,.7,.2,1) both}.around.flowin .side>:nth-child(1){animation-delay:.25s}.around.flowin .side>:nth-child(2){animation-delay:.37s}.around.flowin .side>:nth-child(n+3){animation-delay:.49s}}
+@media(max-width:1100px){.around{grid-template-columns:minmax(0,1fr)!important}.around>.mid{order:-1}.around>.sideL{display:contents!important}.around>.sideL>.chead,.around>.sideL>.hcard,.around>.sideL>.fback{order:-2}}`;document.head.append(st)}

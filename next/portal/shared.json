@@ -1,0 +1,144 @@
+{
+"SDG": {
+"BFA|INSD ESEP-PDI": [
+[
+"d",
+"https://microdata.unhcr.org/index.php/catalog/1466",
+"Data and documentation"
+]
+],
+"BFA|INSD ESEP-PDI (multidim.)": [
+[
+"d",
+"https://microdata.unhcr.org/index.php/catalog/1466",
+"Data and documentation"
+]
+],
+"MWI|Malawi DHS 2024 (shcamps)": [
+[
+"r",
+"https://dhsprogram.com/pubs/pdf/FR398/FR398.pdf",
+"Report"
+]
+],
+"MOZ|JIPS/UN-HABITAT Pemba profiling": [
+[
+"r",
+"https://unhabitat.org/sites/default/files/2026/09/pemba_urban_profile_2026.pdf",
+"Report"
+]
+],
+"MOZ|JIPS/UN-HABITAT Pemba profiling (IDP camp vs non-displ.)": [
+[
+"r",
+"https://unhabitat.org/sites/default/files/2026/09/pemba_urban_profile_2026.pdf",
+"Report"
+]
+],
+"PAK|UNHCR PAK FDS": [
+[
+"d",
+"https://microdata.unhcr.org/index.php/catalog/1421",
+"Data and documentation"
+]
+],
+"SSD|UNHCR SSD FDS": [
+[
+"d",
+"https://microdata.unhcr.org/index.php/catalog/1175",
+"Data and documentation"
+],
+[
+"q",
+"https://www.unhcr.org/sites/default/files/2025-11/unhcr-fds-questionnaire-south-sudan-2023.pdf",
+"Questionnaire"
+]
+]
+},
+"ID Questions": {
+"Burkina Faso|IDP socio-economic and protection survey 2024 (online, labels)": [
+[
+"r",
+"https://www.insd.bf/sites/default/files/2026-02/Rapport%20Analyse_ESEP-PDI.pdf",
+"Report"
+]
+],
+"Djibouti|Census RGPH3": [
+[
+"r",
+"https://firebasestorage.googleapis.com/v0/b/instad-dj.appspot.com/o/D%C3%A9mographie%2F0%2FTome%2014_Profil%20des%20r%C3%A9fugi%C3%A9s%20et%20des%20demandeurs%20d'asile_Rapport%20Provisoire_15072025.pdf?alt=media&token=ecc9d430-38e0-45e0-99dc-d77791454e42",
+"Report"
+]
+],
+"Honduras|EPHPM 2024": [
+[
+"r",
+"https://ine.gob.hn/wp-content/uploads/2026/04/Estudio-Poblacion-Desplazada-Internamente-EPHPM-2024.pdf",
+"Report"
+]
+],
+"Morocco|Census 2024": [
+[
+"r",
+"https://www.hcp.ma/file/248404/",
+"Census quality report"
+]
+],
+"Morocco|Socio-economic survey of refugees 2022": [
+[
+"r",
+"https://m.hcp.ma/file/240805",
+"Report"
+]
+],
+"Mozambique|Urban DS profiling, Pemba": [
+[
+"r",
+"https://unhabitat.org/sites/default/files/2026/09/pemba_urban_profile_2026.pdf",
+"Report"
+]
+],
+"Pakistan|Forced Displacement Survey 2024 (online, labels)": [
+[
+"d",
+"https://microdata.unhcr.org/index.php/catalog/1421",
+"Data and documentation"
+]
+],
+"Peru|ENAHOPV 2024": [
+[
+"r",
+"https://data.unhcr.org/es/documents/details/121970",
+"Report"
+]
+],
+"Rwanda|Census 2022": [
+[
+"r",
+"https://statistics.gov.rw/sites/default/files/documents/2025-02/RPHC2022_Refugees%20Thematic_report.pdf",
+"Report"
+]
+],
+"South Sudan|Forced Displacement Survey 2023 (online)": [
+[
+"d",
+"https://microdata.unhcr.org/index.php/catalog/1175",
+"Data and documentation"
+]
+],
+"Uganda|UNHS 2023/24 (data documentation)": [
+[
+"r",
+"https://www.jointdatacenter.org/wp-content/uploads/2025/08/Uganda-National-Household-Survey-Report-20232024.pdf",
+"Report"
+]
+],
+"Uganda|Census 2024": [
+[
+"r",
+"https://statistics.ubos.org/nphc/reports/National-Population-and-Housing-Census-2024-Final-Report-Volume-1-Main.pdf",
+"Report"
+]
+]
+}
+}
